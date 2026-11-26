@@ -117,7 +117,7 @@ export default extendSmartnessLocale(de, {
 		outdatedFailed: "Die Übersetzungen konnten nicht aktualisiert werden. Versuchen Sie es erneut oder kehren Sie zur Bearbeitung zurück: Es wurde nichts gespeichert.",
 		optional: "(optional)",
 		fieldsTitle: "Texte auf {language}",
-		fieldsPrimary: "Ausgangssprache: Wenn du ein Feld bearbeitest, sind nur seine eigenen Übersetzungen veraltet.",
+		fieldsPrimary: "Ausgangssprache: Wenn Sie ein Feld bearbeiten, sind nur seine eigenen Übersetzungen veraltet.",
 		fieldsSummary: "Zu aktualisierende Felder: {n} von {total}.",
 		fieldsUpToDate: "Alle Felder sind aktuell.",
 		fieldsStale: "Zu aktualisierende Felder: {n}",
