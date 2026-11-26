@@ -114,6 +114,14 @@ export default extendSmartnessLocale(de, {
 		outdatedMessage: "Sie haben den Text auf {language} geändert. In den ausgewählten Sprachen würden Gäste noch den vorherigen Text lesen.",
 		outdatedBack: "Zurück zur Bearbeitung",
 		outdatedConfirm: "Aktualisieren und weiter",
-		outdatedFailed: "Die Übersetzungen konnten nicht aktualisiert werden. Versuchen Sie es erneut oder kehren Sie zur Bearbeitung zurück: Es wurde nichts gespeichert."
+		outdatedFailed: "Die Übersetzungen konnten nicht aktualisiert werden. Versuchen Sie es erneut oder kehren Sie zur Bearbeitung zurück: Es wurde nichts gespeichert.",
+		optional: "(optional)",
+		fieldsTitle: "Texte auf {language}",
+		fieldsPrimary: "Ausgangssprache: Wenn du ein Feld bearbeitest, sind nur seine eigenen Übersetzungen veraltet.",
+		fieldsSummary: "Zu aktualisierende Felder: {n} von {total}.",
+		fieldsUpToDate: "Alle Felder sind aktuell.",
+		fieldsStale: "Zu aktualisierende Felder: {n}",
+		fieldStale: "Der Text auf {language} hat sich geändert: Dieses Feld ist nicht aktuell.",
+		updateField: "Dieses Feld aktualisieren"
 	}
 });

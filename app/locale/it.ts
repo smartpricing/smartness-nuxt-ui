@@ -114,6 +114,14 @@ export default extendSmartnessLocale(it, {
 		outdatedMessage: "Hai modificato il testo in {language}. Nelle lingue selezionate gli ospiti leggerebbero ancora il testo precedente.",
 		outdatedBack: "Torna alla modifica",
 		outdatedConfirm: "Aggiorna e continua",
-		outdatedFailed: "Non è stato possibile aggiornare le traduzioni. Riprova o torna alla modifica: non è stato salvato niente."
+		outdatedFailed: "Non è stato possibile aggiornare le traduzioni. Riprova o torna alla modifica: non è stato salvato niente.",
+		optional: "(facoltativo)",
+		fieldsTitle: "Testi in {language}",
+		fieldsPrimary: "Lingua di partenza: quando modifichi un campo, diventano da aggiornare solo le sue traduzioni.",
+		fieldsSummary: "Campi da aggiornare: {n} su {total}.",
+		fieldsUpToDate: "Tutti i campi sono aggiornati.",
+		fieldsStale: "Campi da aggiornare: {n}",
+		fieldStale: "Il testo in {language} è cambiato: questo campo non è aggiornato.",
+		updateField: "Aggiorna questo campo"
 	}
 });
