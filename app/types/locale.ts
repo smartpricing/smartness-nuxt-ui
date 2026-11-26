@@ -109,6 +109,12 @@ export interface SmartnessMessages {
 		characterCount: string
 		tooLong: string
 		tooLongChip: string
+		outdatedTitle: string
+		outdatedMessage: string
+		outdatedBack: string
+		outdatedConfirm: string
+		outdatedUpdating: string
+		outdatedFailed: string
 	}
 }
 

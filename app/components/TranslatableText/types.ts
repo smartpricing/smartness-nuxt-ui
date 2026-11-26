@@ -209,6 +209,8 @@ export interface STranslatableTextExposed {
 	outdated: readonly string[]
 	/** Languages longer than `maxLength`. */
 	tooLong: readonly string[]
+	/** Out-of-date translations guests can read: the switched-on languages and the required ones. */
+	stale: readonly string[]
 	retry: () => Promise<void>
 	/** Translates again every outdated language, as "Update translations" does. */
 	updateOutdated: () => Promise<void>

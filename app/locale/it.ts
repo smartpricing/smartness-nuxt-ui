@@ -108,6 +108,12 @@ export default extendSmartnessLocale(it, {
 		clearAllConfirm: "Svuota tutto",
 		characterCount: "{count} / {max} caratteri",
 		tooLong: "Usa al massimo {max} caratteri per lingua. Troppo lungo: {languages}.",
-		tooLongChip: "Troppo lungo"
+		tooLongChip: "Troppo lungo",
+		outdatedTitle: "Le traduzioni non sono aggiornate",
+		outdatedMessage: "Hai modificato il testo in {language}. Nelle lingue selezionate gli ospiti leggerebbero ancora il testo precedente.",
+		outdatedBack: "Torna alla modifica",
+		outdatedConfirm: "Aggiorna e continua",
+		outdatedUpdating: "Aggiornamento in corso…",
+		outdatedFailed: "Non è stato possibile aggiornare le traduzioni. Riprova o torna alla modifica: non è stato salvato niente."
 	}
 });
