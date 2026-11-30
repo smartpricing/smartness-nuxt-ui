@@ -105,6 +105,9 @@ export default extendSmartnessLocale(es, {
 		clearAll: "Vaciar todos los idiomas",
 		clearAllTitle: "¿Vaciar este texto en todos los idiomas?",
 		clearAllMessage: "Se eliminarán el texto y todas sus traducciones. No se puede deshacer.",
-		clearAllConfirm: "Vaciar todo"
+		clearAllConfirm: "Vaciar todo",
+		characterCount: "{count} / {max} caracteres",
+		tooLong: "Usa como máximo {max} caracteres por idioma. Demasiado largo: {languages}.",
+		tooLongChip: "Demasiado largo"
 	}
 });

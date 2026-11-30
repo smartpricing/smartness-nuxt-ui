@@ -59,6 +59,8 @@ export interface TranslatableTextLanguage {
 	pending: boolean
 	/** A required language with no text while the source has one. */
 	emptyRequired: boolean
+	/** Longer than `maxLength`. */
+	tooLong: boolean
 }
 
 // The forwarded props leave out the value: the component owns it
@@ -121,6 +123,17 @@ export interface STranslatableTextProps {
 	/** Typing pause before the missing languages are translated, in ms. */
 	debounce?: number
 	disabled?: boolean
+	/**
+	 * What an empty translation is. `keep` (default): emptied on purpose, it stays empty until "Translate
+	 * again". `translate`: missing, so it is translated like a language never written; use it when the
+	 * backend answers every language with `""`. A user then hides a language by switching it off.
+	 */
+	emptyTranslations?: "keep" | "translate"
+	/**
+	 * Maximum characters (Unicode code points) per language: a counter under the text, and every language
+	 * over it is flagged on its chip, named in an error and listed in the exposed `tooLong`.
+	 */
+	maxLength?: number
 	sourceTextarea?: TranslatableTextareaProps
 	translationTextarea?: TranslatableTextareaProps
 	/** Applied to every language chip; the component adds `data-test-value` with the language code. */
@@ -156,12 +169,34 @@ export interface STranslatableTextProps {
 		note?: string
 		error?: string
 		hint?: string
+		counter?: string
 	}
+}
+
+/** What the `#editor` slot receives, for the written text and for the translation shown. */
+export interface TranslatableTextEditorSlotProps {
+	/** The id the label points to: put it on the editor's focusable element. */
+	id: string
+	language: string
+	text: string
+	/** True for the written text, false for a translation. */
+	source: boolean
+	/** The written text while a translation is shown: display it, do not edit it. */
+	readonly: boolean
+	disabled: boolean
+	/** A translation or a rewrite of this language is under way. */
+	loading: boolean
+	update: (text: string) => void
 }
 
 export interface STranslatableTextSlots {
 	/** The label above each textarea. Default: the language name. */
 	label?: (props: { language: string, name: string, source: boolean }) => unknown
+	/**
+	 * Replaces the textareas, e.g. with a rich text editor for HTML (send `format: "html"` to the translation
+	 * service). The wands then sit next to the label.
+	 */
+	editor?: (props: TranslatableTextEditorSlotProps) => unknown
 }
 
 /** What a parent can read, e.g. to wait for the translations before saving. */
@@ -170,5 +205,11 @@ export interface STranslatableTextExposed {
 	failed: readonly string[]
 	/** Required languages with no text while the source has one (the ones under way are left out). */
 	emptyRequired: readonly string[]
+	/** Translations made from an older version of the text: a page Save can offer `updateOutdated` first. */
+	outdated: readonly string[]
+	/** Languages longer than `maxLength`. */
+	tooLong: readonly string[]
 	retry: () => Promise<void>
+	/** Translates again every outdated language, as "Update translations" does. */
+	updateOutdated: () => Promise<void>
 }

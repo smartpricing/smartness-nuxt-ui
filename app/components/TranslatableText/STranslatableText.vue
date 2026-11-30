@@ -39,54 +39,105 @@
 				{{ inactiveHint }}
 			</p>
 
+			<DefineRefineButton>
+				<UTooltip
+					:text="t('sTranslatableText.refine')"
+					:content="tooltipContent(attributes, 'refine')"
+				>
+					<UButton
+						color="neutral"
+						variant="link"
+						size="sm"
+						icon="ph:magic-wand"
+						:aria-label="t('sTranslatableText.refine')"
+						:loading="pending.includes(language)"
+						:disabled="disabled || !source.trim()"
+						v-bind="refineButton"
+						@click="refineSource"
+					/>
+				</UTooltip>
+			</DefineRefineButton>
+			<DefineRetranslateButton>
+				<UTooltip
+					:text="t('sTranslatableText.retranslate')"
+					:content="tooltipContent(attributes, 'retranslate')"
+				>
+					<UButton
+						color="neutral"
+						variant="link"
+						size="sm"
+						icon="ph:magic-wand"
+						:aria-label="t('sTranslatableText.retranslate')"
+						:loading="pending.includes(current)"
+						:disabled="disabled || !source.trim()"
+						v-bind="buttonProps(retranslateButton)"
+						@click="retranslate(current)"
+					/>
+				</UTooltip>
+			</DefineRetranslateButton>
+
 			<div class="flex flex-col gap-1">
-				<label
-					:for="sourceId"
-					data-slot="label"
-					:class="theme.label({ class: ui?.label })"
-					v-bind="attributes?.label"
+				<div class="flex items-center justify-between gap-2">
+					<label
+						:for="sourceId"
+						data-slot="label"
+						:class="theme.label({ class: ui?.label })"
+						v-bind="attributes?.label"
+						data-test-value="source"
+					>
+						<slot
+							name="label"
+							v-bind="{ language, name: nameOf(language), source: true }"
+						>
+							{{ nameOf(language) }}
+						</slot>
+					</label>
+					<!-- A custom editor has no trailing slot: the wand sits next to the label -->
+					<RefineButton v-if="$slots.editor && refine && showsSource" />
+				</div>
+				<slot
+					name="editor"
+					v-bind="{
+						id: sourceId,
+						language,
+						text: source,
+						source: true,
+						readonly: !showsSource,
+						disabled,
+						loading: pending.includes(language),
+						update: (text: string) => setText(language, text)
+					}"
+				>
+					<UTextarea
+						:id="sourceId"
+						:model-value="source"
+						:rows="4"
+						:variant="showsSource ? 'outline' : 'soft'"
+						:readonly="!showsSource"
+						:disabled="disabled"
+						:loading="pending.includes(language)"
+						:color="tooLong.includes(language) ? 'error' : undefined"
+						:highlight="tooLong.includes(language) || undefined"
+						:aria-invalid="tooLong.includes(language) || undefined"
+						v-bind="sourceTextarea"
+						@update:model-value="(text) => setText(language, String(text ?? ''))"
+					>
+						<template
+							v-if="refine && showsSource"
+							#trailing
+						>
+							<RefineButton />
+						</template>
+					</UTextarea>
+				</slot>
+				<p
+					v-if="maxLength && showsSource"
+					data-slot="counter"
+					:class="theme.counter({ class: [ui?.counter, tooLong.includes(language) && 'text-error'] })"
 					data-test-value="source"
 				>
-					<slot
-						name="label"
-						v-bind="{ language, name: nameOf(language), source: true }"
-					>
-						{{ nameOf(language) }}
-					</slot>
-				</label>
-				<UTextarea
-					:id="sourceId"
-					:model-value="source"
-					:rows="4"
-					:variant="showsSource ? 'outline' : 'soft'"
-					:readonly="!showsSource"
-					:disabled="disabled"
-					:loading="pending.includes(language)"
-					v-bind="sourceTextarea"
-					@update:model-value="(text) => setText(language, String(text ?? ''))"
-				>
-					<template
-						v-if="refine && showsSource"
-						#trailing
-					>
-						<UTooltip
-							:text="t('sTranslatableText.refine')"
-							:content="tooltipContent(attributes, 'refine')"
-						>
-							<UButton
-								color="neutral"
-								variant="link"
-								size="sm"
-								icon="ph:magic-wand"
-								:aria-label="t('sTranslatableText.refine')"
-								:loading="pending.includes(language)"
-								:disabled="disabled || !source.trim()"
-								v-bind="refineButton"
-								@click="refineSource"
-							/>
-						</UTooltip>
-					</template>
-				</UTextarea>
+					{{ t("sTranslatableText.characterCount", { count: lengthOf(source), max: maxLength }) }}
+				</p>
 				<p
 					v-if="showsSource && aiWritten.includes(language)"
 					data-slot="note"
@@ -122,54 +173,64 @@
 				v-if="!showsSource"
 				class="flex flex-col gap-1"
 			>
-				<label
-					:for="translationId"
-					data-slot="label"
-					:class="theme.label({ class: ui?.label })"
-					v-bind="attributes?.label"
+				<div class="flex items-center justify-between gap-2">
+					<label
+						:for="translationId"
+						data-slot="label"
+						:class="theme.label({ class: ui?.label })"
+						v-bind="attributes?.label"
+						data-test-value="translation"
+					>
+						<slot
+							name="label"
+							v-bind="{ language: current, name: nameOf(current), source: false }"
+						>
+							{{ nameOf(current) }}
+						</slot>
+					</label>
+					<RetranslateButton v-if="$slots.editor && retranslateButton !== false" />
+				</div>
+				<slot
+					name="editor"
+					v-bind="{
+						id: translationId,
+						language: current,
+						text: value.texts[current] ?? '',
+						source: false,
+						readonly: false,
+						disabled,
+						loading: pending.includes(current),
+						update: (text: string) => setText(current, text)
+					}"
+				>
+					<UTextarea
+						:id="translationId"
+						:model-value="value.texts[current] ?? ''"
+						:rows="4"
+						:disabled="disabled"
+						:loading="pending.includes(current)"
+						:color="invalidTranslation ? 'error' : undefined"
+						:highlight="invalidTranslation || undefined"
+						:aria-invalid="invalidTranslation || undefined"
+						v-bind="translationTextarea"
+						@update:model-value="(text) => setText(current, String(text ?? ''))"
+					>
+						<template
+							v-if="retranslateButton !== false"
+							#trailing
+						>
+							<RetranslateButton />
+						</template>
+					</UTextarea>
+				</slot>
+				<p
+					v-if="maxLength"
+					data-slot="counter"
+					:class="theme.counter({ class: [ui?.counter, tooLong.includes(current) && 'text-error'] })"
 					data-test-value="translation"
 				>
-					<slot
-						name="label"
-						v-bind="{ language: current, name: nameOf(current), source: false }"
-					>
-						{{ nameOf(current) }}
-					</slot>
-				</label>
-				<UTextarea
-					:id="translationId"
-					:model-value="value.texts[current] ?? ''"
-					:rows="4"
-					:disabled="disabled"
-					:loading="pending.includes(current)"
-					:color="emptyRequired.includes(current) ? 'error' : undefined"
-					:highlight="emptyRequired.includes(current) || undefined"
-					:aria-invalid="emptyRequired.includes(current) || undefined"
-					v-bind="translationTextarea"
-					@update:model-value="(text) => setText(current, String(text ?? ''))"
-				>
-					<template
-						v-if="retranslateButton !== false"
-						#trailing
-					>
-						<UTooltip
-							:text="t('sTranslatableText.retranslate')"
-							:content="tooltipContent(attributes, 'retranslate')"
-						>
-							<UButton
-								color="neutral"
-								variant="link"
-								size="sm"
-								icon="ph:magic-wand"
-								:aria-label="t('sTranslatableText.retranslate')"
-								:loading="pending.includes(current)"
-								:disabled="disabled || !source.trim()"
-								v-bind="buttonProps(retranslateButton)"
-								@click="retranslate(current)"
-							/>
-						</UTooltip>
-					</template>
-				</UTextarea>
+					{{ t("sTranslatableText.characterCount", { count: lengthOf(value.texts[current]), max: maxLength }) }}
+				</p>
 				<p
 					v-if="aiWritten.includes(current)"
 					data-slot="note"
@@ -196,6 +257,20 @@
 					{{ t("sTranslatableText.requiredEmpty", { language: nameOf(current) }) }}
 				</p>
 			</div>
+
+			<p
+				v-if="tooLong.length"
+				data-slot="error"
+				:class="theme.error({ class: ui?.error })"
+				v-bind="attributes?.error"
+				data-test-value="too-long"
+			>
+				<UIcon
+					name="ph:warning-circle"
+					class="size-3.5 shrink-0"
+				/>
+				{{ t("sTranslatableText.tooLong", { max: maxLength ?? 0, languages: tooLong.map(nameOf).join(", ") }) }}
+			</p>
 
 			<UAlert
 				v-for="failure in failures"
@@ -240,6 +315,7 @@
 	import type { STranslatableTextProps, STranslatableTextSlots, TranslatableText, TranslatableTextLanguage } from "./types";
 	import { inputIdInjectionKey, useLocale } from "@nuxt/ui/composables";
 	import { tv } from "@nuxt/ui/utils/tv";
+	import { createReusableTemplate } from "@vueuse/core";
 	import { computed, inject, provide, shallowRef, useId } from "vue";
 	import { useConfirm } from "../../composables/useConfirm";
 	import { languageFlagIcon, SMARTNESS_LANGUAGES } from "../../utils/translatable-text";
@@ -256,6 +332,8 @@
 		visibleLanguages = 5,
 		debounce = 1000,
 		disabled = false,
+		emptyTranslations = "keep",
+		maxLength,
 		sourceTextarea,
 		translationTextarea,
 		languageButton,
@@ -276,6 +354,10 @@
 
 	defineSlots<STranslatableTextSlots>();
 
+	// Each wand is defined once: inside the textarea, or next to the label with an #editor
+	const [DefineRefineButton, RefineButton] = createReusableTemplate();
+	const [DefineRetranslateButton, RetranslateButton] = createReusableTemplate();
+
 	const model = defineModel<TranslatableText | undefined>();
 	/** The organisation's languages: Manage writes them, the product persists them. */
 	const languages = defineModel<string[]>("languages", { required: true });
@@ -288,7 +370,8 @@
 			label: "text-sm font-medium text-default",
 			note: "flex items-center gap-1 text-xs text-muted",
 			error: "flex items-center gap-1 text-xs text-error",
-			hint: "flex items-start gap-1 text-sm text-muted"
+			hint: "flex items-start gap-1 text-sm text-muted",
+			counter: "text-end text-xs text-muted"
 		}
 	})();
 
@@ -324,7 +407,14 @@
 		translate: () => translate,
 		refine: () => refine,
 		debounce: () => debounce,
-		disabled: () => disabled
+		disabled: () => disabled,
+		blankIsMissing: () => emptyTranslations === "translate"
+	});
+
+	const lengthOf = (text: string | undefined) => Array.from(text ?? "").length;
+	const tooLong = computed(() => {
+		if (!maxLength) return [];
+		return Object.keys(value.value.texts).filter((code) => lengthOf(value.value.texts[code]) > maxLength);
 	});
 
 	const sourceId = useId();
@@ -367,7 +457,8 @@
 		active: active.value.includes(code),
 		stale: stale.value.includes(code),
 		pending: pending.value.includes(code),
-		emptyRequired: emptyRequired.value.includes(code)
+		emptyRequired: emptyRequired.value.includes(code),
+		tooLong: tooLong.value.includes(code)
 	})));
 
 	const manageOptions = computed(() => [...new Set([language.value, ...(requiredLanguages ?? []), ...availableLanguages])]
@@ -378,6 +469,7 @@
 	const selected = shallowRef(language.value);
 	// A language Manage removed cannot stay selected: the written one takes its place
 	const current = computed(() => (rows.value.some((row) => row.code === selected.value) ? selected.value : language.value));
+	const invalidTranslation = computed(() => emptyRequired.value.includes(current.value) || tooLong.value.includes(current.value));
 	const showsSource = computed(() => current.value === language.value);
 
 	const inactiveHint = computed(() => {
@@ -443,5 +535,5 @@
 		{ key: "refine", show: refineFailed.value, description: t("sTranslatableText.refineFailed"), retry: refineSource }
 	].filter((failure) => failure.show));
 
-	defineExpose({ pending, failed, emptyRequired, retry });
+	defineExpose({ pending, failed, emptyRequired, outdated, tooLong, retry, updateOutdated });
 </script>

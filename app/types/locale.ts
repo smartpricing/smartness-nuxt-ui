@@ -106,6 +106,9 @@ export interface SmartnessMessages {
 		clearAllTitle: string
 		clearAllMessage: string
 		clearAllConfirm: string
+		characterCount: string
+		tooLong: string
+		tooLongChip: string
 	}
 }
 
