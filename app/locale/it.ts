@@ -105,6 +105,9 @@ export default extendSmartnessLocale(it, {
 		clearAll: "Svuota tutte le lingue",
 		clearAllTitle: "Svuotare il testo in tutte le lingue?",
 		clearAllMessage: "Il testo e tutte le traduzioni verranno eliminati. Non si può annullare.",
-		clearAllConfirm: "Svuota tutto"
+		clearAllConfirm: "Svuota tutto",
+		characterCount: "{count} / {max} caratteri",
+		tooLong: "Usa al massimo {max} caratteri per lingua. Troppo lungo: {languages}.",
+		tooLongChip: "Troppo lungo"
 	}
 });

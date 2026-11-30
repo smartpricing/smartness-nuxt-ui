@@ -105,6 +105,9 @@ export default extendSmartnessLocale(en, {
 		clearAll: "Clear all languages",
 		clearAllTitle: "Clear this text in every language?",
 		clearAllMessage: "The text and all its translations will be deleted. You can't undo this.",
-		clearAllConfirm: "Clear all"
+		clearAllConfirm: "Clear all",
+		characterCount: "{count} / {max} characters",
+		tooLong: "Use at most {max} characters per language. Too long: {languages}.",
+		tooLongChip: "Too long"
 	}
 });

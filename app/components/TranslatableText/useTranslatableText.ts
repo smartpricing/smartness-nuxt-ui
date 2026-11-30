@@ -17,6 +17,8 @@ export interface UseTranslatableTextOptions {
 	debounce: MaybeRefOrGetter<number>
 	/** A read-only field translates nothing by itself. */
 	disabled: MaybeRefOrGetter<boolean>
+	/** Empty translations count as missing and are translated, instead of staying empty. */
+	blankIsMissing?: MaybeRefOrGetter<boolean>
 }
 
 // --- Props of the inner Nuxt UI components, shared by STranslatableText and its parts ---
@@ -164,7 +166,8 @@ export function useTranslatableText(options: UseTranslatableTextOptions) {
 	const settledSource = refDebounced(source, () => toValue(options.debounce));
 	const toFill = computed(() => {
 		if (toValue(options.disabled) || !settledSource.value.trim() || settledSource.value !== source.value) return [];
-		return without(missingTranslations(value.value, scope.value), [...pending.value, ...failed.value]);
+		const missing = missingTranslations(value.value, scope.value, toValue(options.blankIsMissing) ?? false);
+		return without(missing, [...pending.value, ...failed.value]);
 	});
 	watch(toFill, (codes) => {
 		if (codes.length) translateLanguages(codes, false);

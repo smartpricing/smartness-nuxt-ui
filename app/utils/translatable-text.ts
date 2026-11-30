@@ -52,11 +52,16 @@ export function publishedTexts(value: TranslatableText, scope: TranslatableTextS
 
 /**
  * Languages never translated, active or not: the ones the component fills without being asked.
- * A translation emptied by hand is not missing: it stays empty until "Translate again".
+ * A translation emptied by hand is not missing: it stays empty until "Translate again". With
+ * `blankIsMissing` an empty or blank translation counts as missing too (backends that answer every
+ * language with `""`).
  */
-export function missingTranslations(value: TranslatableText, scope: TranslatableTextScope): string[] {
+export function missingTranslations(value: TranslatableText, scope: TranslatableTextScope, blankIsMissing = false): string[] {
 	if (!hasText(value)) return [];
-	return translationLanguages(value, scope).filter((code) => value.texts[code] === undefined);
+	return translationLanguages(value, scope).filter((code) => {
+		const text = value.texts[code];
+		return text === undefined || (blankIsMissing && !text.trim());
+	});
 }
 
 /**
@@ -84,22 +89,37 @@ export function staleTranslations(value: TranslatableText, scope: TranslatableTe
  */
 export const SMARTNESS_LANGUAGES: readonly string[] = ["en", "it", "es", "fr", "de", "pt", "nl", "pl", "ro", "el", "sv", "ru", "zh", "ja"];
 
-// Language → country for the flag, for SMARTNESS_LANGUAGES; a regional tag ("pt-BR") uses its own
-// region, and any other language gets the globe.
+// Language → country for the flag, for SMARTNESS_LANGUAGES and the EU languages product backends
+// offer; a regional tag ("pt-BR") uses its own region, and any other language (e.g. Catalan) gets
+// the globe. Every country here must be among the flags bundled in nuxt.config.ts (the phone codes).
 const FLAG_COUNTRY: Record<string, string> = {
+	bg: "bg",
+	cs: "cz",
+	da: "dk",
 	de: "de",
 	el: "gr",
 	en: "gb",
 	es: "es",
+	et: "ee",
+	fi: "fi",
 	fr: "fr",
+	ga: "ie",
+	hr: "hr",
+	hu: "hu",
 	it: "it",
 	ja: "jp",
+	lt: "lt",
+	lv: "lv",
+	mt: "mt",
 	nl: "nl",
 	pl: "pl",
 	pt: "pt",
 	ro: "ro",
 	ru: "ru",
+	sk: "sk",
+	sl: "si",
 	sv: "se",
+	tr: "tr",
 	zh: "cn"
 };
 

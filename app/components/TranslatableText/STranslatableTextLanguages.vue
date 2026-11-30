@@ -23,10 +23,24 @@
 					@click="selected = language.code"
 				>
 					<template
-						v-if="language.stale"
+						v-if="language.stale || language.tooLong"
 						#trailing
 					>
 						<UTooltip
+							v-if="language.tooLong"
+							:text="t('sTranslatableText.tooLongChip')"
+							:content="tooltipContent(attributes, `too-long-${language.code}`)"
+						>
+							<UIcon
+								name="ph:warning-circle"
+								class="size-4 shrink-0 text-error"
+								:aria-label="t('sTranslatableText.tooLongChip')"
+								v-bind="attributes?.staleIcon"
+								:data-test-value="`too-long-${language.code}`"
+							/>
+						</UTooltip>
+						<UTooltip
+							v-if="language.stale"
 							:text="t('sTranslatableText.outOfDate')"
 							:content="tooltipContent(attributes, `stale-${language.code}`)"
 						>

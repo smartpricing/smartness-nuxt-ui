@@ -59,6 +59,8 @@ export interface TranslatableTextLanguage {
 	pending: boolean
 	/** A required language with no text while the source has one. */
 	emptyRequired: boolean
+	/** Longer than `maxLength`. */
+	tooLong: boolean
 }
 
 // The forwarded props leave out the value: the component owns it
@@ -121,6 +123,17 @@ export interface STranslatableTextProps {
 	/** Typing pause before the missing languages are translated, in ms. */
 	debounce?: number
 	disabled?: boolean
+	/**
+	 * What an empty translation is. `keep` (default): emptied on purpose, it stays empty until "Translate
+	 * again". `translate`: missing, so it is translated like a language never written; use it when the
+	 * backend answers every language with `""`. A user then hides a language by switching it off.
+	 */
+	emptyTranslations?: "keep" | "translate"
+	/**
+	 * Maximum characters (Unicode code points) per language: a counter under the text, and every language
+	 * over it is flagged on its chip, named in an error and listed in the exposed `tooLong`.
+	 */
+	maxLength?: number
 	sourceTextarea?: TranslatableTextareaProps
 	translationTextarea?: TranslatableTextareaProps
 	/** Applied to every language chip; the component adds `data-test-value` with the language code. */
@@ -156,6 +169,7 @@ export interface STranslatableTextProps {
 		note?: string
 		error?: string
 		hint?: string
+		counter?: string
 	}
 }
 
@@ -191,5 +205,11 @@ export interface STranslatableTextExposed {
 	failed: readonly string[]
 	/** Required languages with no text while the source has one (the ones under way are left out). */
 	emptyRequired: readonly string[]
+	/** Translations made from an older version of the text: a page Save can offer `updateOutdated` first. */
+	outdated: readonly string[]
+	/** Languages longer than `maxLength`. */
+	tooLong: readonly string[]
 	retry: () => Promise<void>
+	/** Translates again every outdated language, as "Update translations" does. */
+	updateOutdated: () => Promise<void>
 }
