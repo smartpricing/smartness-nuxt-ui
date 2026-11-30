@@ -85,7 +85,14 @@ function withTranslations(
 export function useTranslatableText(options: UseTranslatableTextOptions) {
 	const { model } = options;
 
-	const language = computed(() => model.value?.language || toValue(options.primaryLanguage));
+	// Backends often keep only `texts`: with no language, a text already written elsewhere is the source
+	const language = computed(() => {
+		if (model.value?.language) return model.value.language;
+		const primary = toValue(options.primaryLanguage);
+		const texts = model.value?.texts ?? {};
+		if (texts[primary]?.trim()) return primary;
+		return Object.keys(texts).find((code) => texts[code]?.trim()) ?? primary;
+	});
 	// A blank language is a text not written yet, as `undefined` is: the rules read the language it will be written in
 	const value = computed<TranslatableText>(() => (model.value ? { ...model.value, language: language.value } : { language: language.value, texts: {} }));
 	const scope = computed<TranslatableTextScope>(() => ({

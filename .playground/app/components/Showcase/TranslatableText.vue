@@ -130,7 +130,7 @@
 					<UButton
 						label="Save"
 						data-testid="translatable-text-save"
-						:disabled="!!field?.pending.length || !!field?.failed.length || !!field?.emptyRequired.length"
+						:disabled="field?.blocked"
 						@click="saved = JSON.stringify(description, null, 2)"
 					/>
 				</div>
