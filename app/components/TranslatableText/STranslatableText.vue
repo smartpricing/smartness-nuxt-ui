@@ -416,6 +416,8 @@
 		if (!maxLength) return [];
 		return Object.keys(value.value.texts).filter((code) => lengthOf(value.value.texts[code]) > maxLength);
 	});
+	// Saving now would store an incomplete text
+	const blocked = computed(() => !!(pending.value.length || failed.value.length || emptyRequired.value.length || tooLong.value.length));
 
 	const sourceId = useId();
 	const translationId = useId();
@@ -535,5 +537,5 @@
 		{ key: "refine", show: refineFailed.value, description: t("sTranslatableText.refineFailed"), retry: refineSource }
 	].filter((failure) => failure.show));
 
-	defineExpose({ pending, failed, emptyRequired, outdated, tooLong, retry, updateOutdated });
+	defineExpose({ pending, failed, emptyRequired, outdated, tooLong, blocked, retry, updateOutdated });
 </script>

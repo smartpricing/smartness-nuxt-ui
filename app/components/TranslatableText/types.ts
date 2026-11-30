@@ -9,7 +9,8 @@ import type { ConfirmOptions } from "../ConfirmationModal/types";
 export interface TranslatableText {
 	/**
 	 * The language the text is written in; every other entry of `texts` is a translation of it. Blank (`""`)
-	 * until the first text is written: the component then takes `primaryLanguage`, as for an `undefined` value.
+	 * when unknown: the component then takes `primaryLanguage` if it has a text or nothing is written yet,
+	 * otherwise the first language with a text (a backend that keeps only `texts`).
 	 */
 	language: string
 	/** What guests read, per language: the written text and its translations. */
@@ -209,6 +210,8 @@ export interface STranslatableTextExposed {
 	outdated: readonly string[]
 	/** Languages longer than `maxLength`. */
 	tooLong: readonly string[]
+	/** Something pending, failed, required and empty or too long: a page Save waits for it to clear. */
+	blocked: boolean
 	retry: () => Promise<void>
 	/** Translates again every outdated language, as "Update translations" does. */
 	updateOutdated: () => Promise<void>
