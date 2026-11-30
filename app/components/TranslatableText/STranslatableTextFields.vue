@@ -187,7 +187,9 @@
 			stale: staleCount > 0,
 			staleCount,
 			pending: fieldsWith(code, (m) => m.pending()) > 0,
-			emptyRequired: fieldsWith(code, (m) => m.emptyRequired()) > 0
+			emptyRequired: fieldsWith(code, (m) => m.emptyRequired()) > 0,
+			// ponytail: no maxLength on the fields yet; add it per field when a page needs one
+			tooLong: false
 		};
 	}));
 
