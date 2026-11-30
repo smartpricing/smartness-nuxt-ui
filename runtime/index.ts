@@ -9,6 +9,7 @@ export type {
 	TranslatableText,
 	TranslatableTextAttributeKey,
 	TranslatableTextAttributes,
+	TranslatableTextEditorSlotProps,
 	TranslatableTextScope,
 	TranslateFunction,
 	TranslationRequest

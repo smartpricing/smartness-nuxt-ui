@@ -39,54 +39,94 @@
 				{{ inactiveHint }}
 			</p>
 
+			<DefineRefineButton>
+				<UTooltip
+					:text="t('sTranslatableText.refine')"
+					:content="tooltipContent(attributes, 'refine')"
+				>
+					<UButton
+						color="neutral"
+						variant="link"
+						size="sm"
+						icon="ph:magic-wand"
+						:aria-label="t('sTranslatableText.refine')"
+						:loading="pending.includes(language)"
+						:disabled="disabled || !source.trim()"
+						v-bind="refineButton"
+						@click="refineSource"
+					/>
+				</UTooltip>
+			</DefineRefineButton>
+			<DefineRetranslateButton>
+				<UTooltip
+					:text="t('sTranslatableText.retranslate')"
+					:content="tooltipContent(attributes, 'retranslate')"
+				>
+					<UButton
+						color="neutral"
+						variant="link"
+						size="sm"
+						icon="ph:magic-wand"
+						:aria-label="t('sTranslatableText.retranslate')"
+						:loading="pending.includes(current)"
+						:disabled="disabled || !source.trim()"
+						v-bind="buttonProps(retranslateButton)"
+						@click="retranslate(current)"
+					/>
+				</UTooltip>
+			</DefineRetranslateButton>
+
 			<div class="flex flex-col gap-1">
-				<label
-					:for="sourceId"
-					data-slot="label"
-					:class="theme.label({ class: ui?.label })"
-					v-bind="attributes?.label"
-					data-test-value="source"
-				>
-					<slot
-						name="label"
-						v-bind="{ language, name: nameOf(language), source: true }"
+				<div class="flex items-center justify-between gap-2">
+					<label
+						:for="sourceId"
+						data-slot="label"
+						:class="theme.label({ class: ui?.label })"
+						v-bind="attributes?.label"
+						data-test-value="source"
 					>
-						{{ nameOf(language) }}
-					</slot>
-				</label>
-				<UTextarea
-					:id="sourceId"
-					:model-value="source"
-					:rows="4"
-					:variant="showsSource ? 'outline' : 'soft'"
-					:readonly="!showsSource"
-					:disabled="disabled"
-					:loading="pending.includes(language)"
-					v-bind="sourceTextarea"
-					@update:model-value="(text) => setText(language, String(text ?? ''))"
-				>
-					<template
-						v-if="refine && showsSource"
-						#trailing
-					>
-						<UTooltip
-							:text="t('sTranslatableText.refine')"
-							:content="tooltipContent(attributes, 'refine')"
+						<slot
+							name="label"
+							v-bind="{ language, name: nameOf(language), source: true }"
 						>
-							<UButton
-								color="neutral"
-								variant="link"
-								size="sm"
-								icon="ph:magic-wand"
-								:aria-label="t('sTranslatableText.refine')"
-								:loading="pending.includes(language)"
-								:disabled="disabled || !source.trim()"
-								v-bind="refineButton"
-								@click="refineSource"
-							/>
-						</UTooltip>
-					</template>
-				</UTextarea>
+							{{ nameOf(language) }}
+						</slot>
+					</label>
+					<!-- A custom editor has no trailing slot: the wand sits next to the label -->
+					<RefineButton v-if="$slots.editor && refine && showsSource" />
+				</div>
+				<slot
+					name="editor"
+					v-bind="{
+						id: sourceId,
+						language,
+						text: source,
+						source: true,
+						readonly: !showsSource,
+						disabled,
+						loading: pending.includes(language),
+						update: (text: string) => setText(language, text)
+					}"
+				>
+					<UTextarea
+						:id="sourceId"
+						:model-value="source"
+						:rows="4"
+						:variant="showsSource ? 'outline' : 'soft'"
+						:readonly="!showsSource"
+						:disabled="disabled"
+						:loading="pending.includes(language)"
+						v-bind="sourceTextarea"
+						@update:model-value="(text) => setText(language, String(text ?? ''))"
+					>
+						<template
+							v-if="refine && showsSource"
+							#trailing
+						>
+							<RefineButton />
+						</template>
+					</UTextarea>
+				</slot>
 				<p
 					v-if="showsSource && aiWritten.includes(language)"
 					data-slot="note"
@@ -122,54 +162,56 @@
 				v-if="!showsSource"
 				class="flex flex-col gap-1"
 			>
-				<label
-					:for="translationId"
-					data-slot="label"
-					:class="theme.label({ class: ui?.label })"
-					v-bind="attributes?.label"
-					data-test-value="translation"
-				>
-					<slot
-						name="label"
-						v-bind="{ language: current, name: nameOf(current), source: false }"
+				<div class="flex items-center justify-between gap-2">
+					<label
+						:for="translationId"
+						data-slot="label"
+						:class="theme.label({ class: ui?.label })"
+						v-bind="attributes?.label"
+						data-test-value="translation"
 					>
-						{{ nameOf(current) }}
-					</slot>
-				</label>
-				<UTextarea
-					:id="translationId"
-					:model-value="value.texts[current] ?? ''"
-					:rows="4"
-					:disabled="disabled"
-					:loading="pending.includes(current)"
-					:color="emptyRequired.includes(current) ? 'error' : undefined"
-					:highlight="emptyRequired.includes(current) || undefined"
-					:aria-invalid="emptyRequired.includes(current) || undefined"
-					v-bind="translationTextarea"
-					@update:model-value="(text) => setText(current, String(text ?? ''))"
-				>
-					<template
-						v-if="retranslateButton !== false"
-						#trailing
-					>
-						<UTooltip
-							:text="t('sTranslatableText.retranslate')"
-							:content="tooltipContent(attributes, 'retranslate')"
+						<slot
+							name="label"
+							v-bind="{ language: current, name: nameOf(current), source: false }"
 						>
-							<UButton
-								color="neutral"
-								variant="link"
-								size="sm"
-								icon="ph:magic-wand"
-								:aria-label="t('sTranslatableText.retranslate')"
-								:loading="pending.includes(current)"
-								:disabled="disabled || !source.trim()"
-								v-bind="buttonProps(retranslateButton)"
-								@click="retranslate(current)"
-							/>
-						</UTooltip>
-					</template>
-				</UTextarea>
+							{{ nameOf(current) }}
+						</slot>
+					</label>
+					<RetranslateButton v-if="$slots.editor && retranslateButton !== false" />
+				</div>
+				<slot
+					name="editor"
+					v-bind="{
+						id: translationId,
+						language: current,
+						text: value.texts[current] ?? '',
+						source: false,
+						readonly: false,
+						disabled,
+						loading: pending.includes(current),
+						update: (text: string) => setText(current, text)
+					}"
+				>
+					<UTextarea
+						:id="translationId"
+						:model-value="value.texts[current] ?? ''"
+						:rows="4"
+						:disabled="disabled"
+						:loading="pending.includes(current)"
+						:color="emptyRequired.includes(current) ? 'error' : undefined"
+						:highlight="emptyRequired.includes(current) || undefined"
+						:aria-invalid="emptyRequired.includes(current) || undefined"
+						v-bind="translationTextarea"
+						@update:model-value="(text) => setText(current, String(text ?? ''))"
+					>
+						<template
+							v-if="retranslateButton !== false"
+							#trailing
+						>
+							<RetranslateButton />
+						</template>
+					</UTextarea>
+				</slot>
 				<p
 					v-if="aiWritten.includes(current)"
 					data-slot="note"
@@ -240,6 +282,7 @@
 	import type { STranslatableTextProps, STranslatableTextSlots, TranslatableText, TranslatableTextLanguage } from "./types";
 	import { inputIdInjectionKey, useLocale } from "@nuxt/ui/composables";
 	import { tv } from "@nuxt/ui/utils/tv";
+	import { createReusableTemplate } from "@vueuse/core";
 	import { computed, inject, provide, shallowRef, useId } from "vue";
 	import { useConfirm } from "../../composables/useConfirm";
 	import { languageFlagIcon, SMARTNESS_LANGUAGES } from "../../utils/translatable-text";
@@ -275,6 +318,10 @@
 	} = defineProps<STranslatableTextProps>();
 
 	defineSlots<STranslatableTextSlots>();
+
+	// Each wand is defined once: inside the textarea, or next to the label with an #editor
+	const [DefineRefineButton, RefineButton] = createReusableTemplate();
+	const [DefineRetranslateButton, RetranslateButton] = createReusableTemplate();
 
 	const model = defineModel<TranslatableText | undefined>();
 	/** The organisation's languages: Manage writes them, the product persists them. */

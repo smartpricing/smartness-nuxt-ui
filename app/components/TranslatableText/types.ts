@@ -159,9 +159,30 @@ export interface STranslatableTextProps {
 	}
 }
 
+/** What the `#editor` slot receives, for the written text and for the translation shown. */
+export interface TranslatableTextEditorSlotProps {
+	/** The id the label points to: put it on the editor's focusable element. */
+	id: string
+	language: string
+	text: string
+	/** True for the written text, false for a translation. */
+	source: boolean
+	/** The written text while a translation is shown: display it, do not edit it. */
+	readonly: boolean
+	disabled: boolean
+	/** A translation or a rewrite of this language is under way. */
+	loading: boolean
+	update: (text: string) => void
+}
+
 export interface STranslatableTextSlots {
 	/** The label above each textarea. Default: the language name. */
 	label?: (props: { language: string, name: string, source: boolean }) => unknown
+	/**
+	 * Replaces the textareas, e.g. with a rich text editor for HTML (send `format: "html"` to the translation
+	 * service). The wands then sit next to the label.
+	 */
+	editor?: (props: TranslatableTextEditorSlotProps) => unknown
 }
 
 /** What a parent can read, e.g. to wait for the translations before saving. */
