@@ -1,6 +1,14 @@
 # Changelog
 
 
+## v1.19.2...main
+
+[compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.19.2...main)
+
+### 🚀 Enhancements
+
+- **stranslatabletext:** Stop propagating error to valid switches ([da35704](https://github.com/smartpricing/smartness-nuxt-ui/commit/da35704))
+
 ## v1.19.1...main
 
 [compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.19.1...main)
