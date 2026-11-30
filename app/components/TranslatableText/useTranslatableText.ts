@@ -19,6 +19,8 @@ export interface UseTranslatableTextOptions {
 	disabled: MaybeRefOrGetter<boolean>
 	/** Empty translations count as missing and are translated, instead of staying empty. */
 	blankIsMissing?: MaybeRefOrGetter<boolean>
+	/** After every edit the component makes to the v-model (not the parent's writes), e.g. to revalidate a form field. */
+	onChange?: () => void
 }
 
 // --- Props of the inner Nuxt UI components, shared by STranslatableText and its parts ---
@@ -116,8 +118,13 @@ export function useTranslatableText(options: UseTranslatableTextOptions) {
 	// A required language still being translated is not flagged yet
 	const emptyRequired = computed(() => without(emptyRequiredTranslations(value.value, scope.value), pending.value));
 
+	function write(next: TranslatableText) {
+		model.value = next;
+		options.onChange?.();
+	}
+
 	function setText(code: string, text: string) {
-		model.value = withText(value.value, code, text);
+		write(withText(value.value, code, text));
 		aiWritten.value = without(aiWritten.value, [code]);
 		failed.value = without(failed.value, [code]);
 		if (code === language.value) refineFailed.value = false;
@@ -125,7 +132,7 @@ export function useTranslatableText(options: UseTranslatableTextOptions) {
 
 	// One write for all the codes: a second write in the same tick would start from the old v-model
 	function setActive(codes: readonly string[], on: boolean) {
-		model.value = withActive(value.value, codes, on);
+		write(withActive(value.value, codes, on));
 	}
 
 	// An AI answer lands only on the text it was made from: one for a source edited, emptied or
@@ -163,7 +170,7 @@ export function useTranslatableText(options: UseTranslatableTextOptions) {
 		pending.value = without(pending.value, owned);
 		if (!isSource(text)) return;
 		const result = withTranslations(value.value, text, owned, answer, asked);
-		model.value = result.value;
+		write(result.value);
 		failed.value = union(failed.value, result.failed);
 		aiWritten.value = union(aiWritten.value, result.applied);
 	}
@@ -229,7 +236,7 @@ export function useTranslatableText(options: UseTranslatableTextOptions) {
 		failed.value = [];
 		refineFailed.value = false;
 		aiWritten.value = [];
-		model.value = { ...value.value, texts: {}, digests: {} };
+		write({ ...value.value, texts: {}, digests: {} });
 	}
 
 	return {

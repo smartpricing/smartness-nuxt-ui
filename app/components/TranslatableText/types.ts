@@ -187,6 +187,8 @@ export interface TranslatableTextEditorSlotProps {
 	disabled: boolean
 	/** A translation or a rewrite of this language is under way. */
 	loading: boolean
+	/** Show the editor in error: the field has a validation error (written text), or the text is too long or required and empty. */
+	invalid: boolean
 	update: (text: string) => void
 }
 

@@ -105,6 +105,7 @@
 						readonly: !showsSource,
 						disabled,
 						loading: pending.includes(language),
+						invalid: sourceInvalid,
 						update: (text: string) => setText(language, text)
 					}"
 				>
@@ -116,10 +117,10 @@
 						:readonly="!showsSource"
 						:disabled="disabled"
 						:loading="pending.includes(language)"
-						:color="tooLong.includes(language) ? 'error' : undefined"
-						:highlight="tooLong.includes(language) || undefined"
-						:aria-invalid="tooLong.includes(language) || undefined"
-						v-bind="sourceTextarea"
+						:color="sourceInvalid ? 'error' : undefined"
+						:highlight="sourceInvalid || undefined"
+						:aria-invalid="sourceInvalid || undefined"
+						v-bind="{ ...fieldAria, ...sourceTextarea }"
 						@update:model-value="(text) => setText(language, String(text ?? ''))"
 					>
 						<template
@@ -200,6 +201,7 @@
 						readonly: false,
 						disabled,
 						loading: pending.includes(current),
+						invalid: invalidTranslation,
 						update: (text: string) => setText(current, text)
 					}"
 				>
@@ -313,7 +315,7 @@
 <script setup lang="ts">
 	import type { Ref } from "vue";
 	import type { STranslatableTextProps, STranslatableTextSlots, TranslatableText, TranslatableTextLanguage } from "./types";
-	import { inputIdInjectionKey, useLocale } from "@nuxt/ui/composables";
+	import { inputIdInjectionKey, useFormField, useLocale } from "@nuxt/ui/composables";
 	import { tv } from "@nuxt/ui/utils/tv";
 	import { createReusableTemplate } from "@vueuse/core";
 	import { computed, inject, provide, shallowRef, useId } from "vue";
@@ -378,6 +380,12 @@
 	const { t, code: localeCode } = useLocale();
 	const { confirm } = useConfirm();
 
+	// The whole component is one form control: it takes the field's state (the inner switches, checkboxes
+	// and inputs no longer turn red on a field error) and tells the form about every edit it makes,
+	// translations and "Clear all" included, so a validation error clears without a blur
+	const { color: fieldColor, ariaAttrs: fieldAria, emitFormInput } = useFormField();
+	const fieldInvalid = computed(() => fieldColor.value === "error");
+
 	const {
 		language,
 		value,
@@ -408,7 +416,10 @@
 		refine: () => refine,
 		debounce: () => debounce,
 		disabled: () => disabled,
-		blankIsMissing: () => emptyTranslations === "translate"
+		blankIsMissing: () => emptyTranslations === "translate",
+		onChange: () => {
+			emitFormInput();
+		}
 	});
 
 	const lengthOf = (text: string | undefined) => Array.from(text ?? "").length;
@@ -416,6 +427,7 @@
 		if (!maxLength) return [];
 		return Object.keys(value.value.texts).filter((code) => lengthOf(value.value.texts[code]) > maxLength);
 	});
+	const sourceInvalid = computed(() => fieldInvalid.value || tooLong.value.includes(language.value));
 	// Saving now would store an incomplete text
 	const blocked = computed(() => !!(pending.value.length || failed.value.length || emptyRequired.value.length || tooLong.value.length));
 
