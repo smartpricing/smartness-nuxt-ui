@@ -1,6 +1,14 @@
 # Changelog
 
 
+## v1.19.1...main
+
+[compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.19.1...main)
+
+### 🚀 Enhancements
+
+- **stranslatabletext:** Expose blocked status ([76cd835](https://github.com/smartpricing/smartness-nuxt-ui/commit/76cd835))
+
 ## v1.19.0...main
 
 [compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.19.0...main)
