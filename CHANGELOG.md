@@ -1,6 +1,15 @@
 # Changelog
 
 
+## v1.19.0...main
+
+[compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.19.0...main)
+
+### 🚀 Enhancements
+
+- **stranslatabletext:** Add textarea slot ([c8447f1](https://github.com/smartpricing/smartness-nuxt-ui/commit/c8447f1))
+- **stranslatabletext:** Improve component logic and props ([fdd02d2](https://github.com/smartpricing/smartness-nuxt-ui/commit/fdd02d2))
+
 ## v1.18.4...main
 
 [compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.18.4...main)
