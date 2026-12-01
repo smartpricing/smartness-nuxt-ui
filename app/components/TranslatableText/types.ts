@@ -271,6 +271,12 @@ export interface STranslatableTextFieldsProps extends Pick<STranslatableTextProp
 	fields: readonly TranslatableTextField[]
 	/** "Update this field", on an out-of-date field of a translation. */
 	updateFieldButton?: ButtonProps
+	ui?: {
+		root?: string
+		languages?: string
+		content?: string
+		hint?: string
+	}
 }
 
 /** What a parent can read: per field, as STranslatableTextExposed has it for one text. */

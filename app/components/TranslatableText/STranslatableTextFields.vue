@@ -1,9 +1,8 @@
 <template>
 	<div
 		data-slot="root"
-		class="flex flex-col gap-4 sm:flex-row"
+		:class="theme.root({ class: ui?.root })"
 	>
-		<!-- Wider than STranslatableText's column: the count badge sits beside the code and the switch -->
 		<STranslatableTextLanguages
 			v-model:selected="selected"
 			:languages="rows"
@@ -16,7 +15,7 @@
 			:clear-all-button="clearAllButton"
 			:blank="blank"
 			:attributes="attributes"
-			class="w-full shrink-0 sm:w-44"
+			:class="theme.languages({ class: ui?.languages })"
 			v-bind="attributes?.languages"
 			@toggle="onToggle"
 			@manage="manageOpen = true"
@@ -25,11 +24,11 @@
 
 		<div
 			data-slot="content"
-			class="flex min-w-0 flex-1 flex-col gap-4 sm:border-s sm:border-default sm:ps-4"
+			:class="theme.content({ class: ui?.content })"
 		>
 			<div class="flex flex-wrap items-center justify-between gap-3 border-b border-default pb-3">
 				<div class="flex flex-col gap-0.5">
-					<span class="text-sm font-semibold text-default">{{ t("sTranslatableText.fieldsTitle", { language: nameOf(current) }) }}</span>
+					<span class="text-sm font-semibold text-default">{{ t("sTranslatableText.fieldsTitle", { language: inSentence(current) }) }}</span>
 					<span
 						data-slot="summary"
 						class="text-xs"
@@ -54,7 +53,7 @@
 			<p
 				v-if="inactiveHint"
 				data-slot="hint"
-				class="flex items-start gap-1 text-sm text-muted"
+				:class="theme.hint({ class: ui?.hint })"
 				v-bind="attributes?.hint"
 			>
 				<UIcon
@@ -88,9 +87,9 @@
 	import type { TranslatableTextFieldMember } from "./translatableTextFields";
 	import type { STranslatableTextFieldsProps, TranslatableText, TranslatableTextLanguage } from "./types";
 	import { useLocale } from "@nuxt/ui/composables";
-	import { computed, inject, onBeforeUnmount, provide, shallowRef, watch } from "vue";
+	import { tv } from "@nuxt/ui/utils/tv";
+	import { computed, provide, shallowRef, watch } from "vue";
 	import { useConfirm } from "../../composables/useConfirm";
-	import { translatableTextGroupKey } from "../../composables/useTranslatableTextGroup";
 	import { languageFlagIcon, SMARTNESS_LANGUAGES, translationLanguages } from "../../utils/translatable-text";
 	import STranslatableTextFieldsItem from "./STranslatableTextFieldsItem.vue";
 	import STranslatableTextLanguages from "./STranslatableTextLanguages.vue";
@@ -122,24 +121,26 @@
 		confirm: confirmOptions,
 		clearAllButton = true,
 		clearConfirm,
-		attributes
+		attributes,
+		ui
 	} = defineProps<STranslatableTextFieldsProps>();
 
 	/** One TranslatableText per field key: the shape a product already saves for a single text. */
 	const model = defineModel<Record<string, TranslatableText | undefined>>();
 	const languages = defineModel<string[]>("languages", { required: true });
 
+	// Wider language column than STranslatableText's: the count badge sits beside the code and the switch
+	const theme = tv({
+		slots: {
+			root: "flex flex-col gap-4 sm:flex-row",
+			languages: "w-full shrink-0 sm:w-44",
+			content: "flex min-w-0 flex-1 flex-col gap-4 sm:border-s sm:border-default sm:ps-4",
+			hint: "flex items-start gap-1 text-sm text-muted"
+		}
+	})();
+
 	const { t, code: localeCode } = useLocale();
 	const { confirm } = useConfirm();
-
-	// Two fields can answer in the same tick (a switch, "Update all"): each write starts from the last one, not
-	// from a v-model the parent has not passed back yet
-	let latest: Record<string, TranslatableText | undefined> = {};
-	watch(model, (value) => (latest = value ?? {}), { immediate: true, flush: "sync" });
-	function setField(key: string, text: TranslatableText | undefined) {
-		latest = { ...latest, [key]: text };
-		model.value = latest;
-	}
 
 	// Every field is written in the same language: the first one written sets it for the ones still empty
 	const language = computed(() => fields.map((field) => model.value?.[field.key]?.language).find(Boolean) || primaryLanguage);
@@ -159,6 +160,15 @@
 		try {
 			const name = displayNames.value.of(code) ?? code;
 			return name.charAt(0).toLocaleUpperCase(localeCode.value) + name.slice(1);
+		} catch {
+			return code;
+		}
+	}
+
+	// Mid-sentence a language keeps the case its locale gives it ("Testi in tedesco")
+	function inSentence(code: string): string {
+		try {
+			return displayNames.value.of(code) ?? code;
 		} catch {
 			return code;
 		}
@@ -193,6 +203,24 @@
 		};
 	}));
 
+	const switchedOff = computed(() => rows.value.filter((row) => !row.active).map((row) => row.code));
+
+	// The languages the block is switching right now (setActive)
+	let switching: readonly string[] = [];
+
+	// Two fields can answer in the same tick (a switch, "Update all"): each write starts from the last one, not
+	// from a v-model the parent has not passed back yet
+	let latest: Record<string, TranslatableText | undefined> = {};
+	watch(model, (value) => (latest = value ?? {}), { immediate: true, flush: "sync" });
+	function setField(key: string, text: TranslatableText | undefined) {
+		// A field written for the first time takes the languages switched off in the block: it would publish them otherwise
+		// (not the ones the block is switching right now: that write is the switch itself)
+		const off = switchedOff.value.filter((code) => !switching.includes(code));
+		if (text && !latest[key] && off.length) text = { ...text, inactive: [...new Set([...(text.inactive ?? []), ...off])] };
+		latest = { ...latest, [key]: text };
+		model.value = latest;
+	}
+
 	const manageOptions = computed(() => [...new Set([language.value, ...(requiredLanguages ?? []), ...availableLanguages])]
 		.map((code) => ({ code, name: nameOf(code), icon: languageFlagIcon(code), role: roleOf(code) })));
 
@@ -222,7 +250,15 @@
 		await Promise.all(members.value.map((m) => m.updateOutdated()));
 	}
 
-	const setActive = (codes: readonly string[], on: boolean) => members.value.forEach((m) => m.setActive(codes, on));
+	// Each field writes back synchronously (emit → setField), so `switching` covers exactly these writes
+	function setActive(codes: readonly string[], on: boolean) {
+		switching = codes;
+		try {
+			members.value.forEach((m) => m.setActive(codes, on));
+		} finally {
+			switching = [];
+		}
+	}
 
 	async function onToggle(code: string, on: boolean) {
 		setActive([code], on);
@@ -272,30 +308,13 @@
 		debounce: () => debounce,
 		disabled: () => disabled,
 		nameOf,
-		inSentence: (code) => {
-			try {
-				return displayNames.value.of(code) ?? code;
-			} catch {
-				return code;
-			}
-		},
+		inSentence,
 		retranslateButton: () => retranslateButton,
 		refineButton: () => refineButton,
 		updateFieldButton: () => updateFieldButton,
 		retryButton: () => retryButton,
 		attributes: () => attributes
 	});
-
-	// The page's group (useTranslatableTextGroup): out of date when any field is
-	const group = inject(translatableTextGroupKey, null);
-	if (group) {
-		const leave = group.register({
-			language: () => language.value,
-			stale: () => [...new Set(members.value.flatMap((m) => m.stale()))],
-			update: updateOutdated
-		});
-		onBeforeUnmount(leave);
-	}
 
 	const perField = (list: (member: TranslatableTextFieldMember) => readonly string[]) =>
 		Object.fromEntries(members.value.map((m) => [m.key, list(m)]));

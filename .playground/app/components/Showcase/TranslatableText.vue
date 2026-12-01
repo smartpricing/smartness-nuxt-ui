@@ -417,12 +417,8 @@
 			{ en: "A two-bedroom house in the heart of Rome. High ceilings and a fully equipped kitchen.", es: "Casa de dos dormitorios en el corazón de Roma. Techos altos y cocina equipada.", fr: "Maison de deux chambres au cœur de Rome.", de: "Haus mit zwei Schlafzimmern im Herzen Roms." },
 			true
 		),
-		arrival: translatedFrom(
-			"Self check-in dalle 15:00 con codice inviato il giorno dell'arrivo.",
-			"",
-			{ en: "Self check-in from 3 pm with a code sent on arrival day.", es: "Self check-in desde las 15:00.", fr: "Arrivée autonome dès 15 h.", de: "Self-Check-in ab 15 Uhr." },
-			false
-		),
+		// Empty: once written it takes the languages switched off in the block (German), as the other fields have it
+		arrival: undefined,
 		rules: translatedFrom(
 			"Vietato fumare. Niente feste. Silenzio dopo le 22:00.",
 			"Vietato fumare. Niente feste.",
@@ -433,10 +429,17 @@
 
 	// --- The page's group ---
 
+	// One model per field of the block, for the group: STranslatableTextFields keeps them in one v-model
+	const guestModels = guestFields.map(({ key }) => computed({
+		get: () => guestContent.value[key],
+		set: (text) => (guestContent.value = { ...guestContent.value, [key]: text })
+	}));
+
 	// The page's texts with what each component gets: the group reads the data, mounted or not
 	const group = useTranslatableTextGroup(() => [
 		{ model: description, languages: languages.value, requiredLanguages: requiredLanguages.value, primaryLanguage: "en", translate, disabled: disabled.value },
-		{ model: existing, languages: existingLanguages.value, requiredLanguages: ["en"], primaryLanguage: "it", translate }
+		{ model: existing, languages: existingLanguages.value, requiredLanguages: ["en"], primaryLanguage: "it", translate },
+		...guestModels.map((model) => ({ model, languages: guestLanguages.value, requiredLanguages: ["en"], primaryLanguage: "it", translate }))
 	]);
 	// Off while a text is being translated, failed, or misses a required language
 	const groupBlocked = group.blocked;
