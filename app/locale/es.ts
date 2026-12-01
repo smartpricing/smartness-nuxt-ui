@@ -75,7 +75,8 @@ export default extendSmartnessLocale(es, {
 	sConfirmModal: {
 		message: "¿Está seguro?",
 		confirm: "Confirmar",
-		cancel: "Cancelar"
+		cancel: "Cancelar",
+		actionFailed: "Algo ha salido mal. Inténtalo de nuevo."
 	},
 	sTranslatableText: {
 		primary: "Principal",
@@ -95,7 +96,6 @@ export default extendSmartnessLocale(es, {
 		requiredEmpty: "Este texto es obligatorio en {language}.",
 		staleTitle: "El texto original ha cambiado",
 		staleMessage: "Actualiza las traducciones de todos los idiomas para que esta coincida con el texto que los huéspedes leen en {language}.",
-		saveStaleMessage: "Actualiza las traducciones de todos los idiomas antes de guardar, para que coincidan con el texto que has escrito.",
 		failed: "No se han podido generar estas traducciones: {languages}.",
 		refineFailed: "No se ha podido reescribir el texto.",
 		manageTitle: "Gestionar idiomas",
@@ -109,6 +109,11 @@ export default extendSmartnessLocale(es, {
 		clearAllConfirm: "Vaciar todo",
 		characterCount: "{count} / {max} caracteres",
 		tooLong: "Usa como máximo {max} caracteres por idioma. Demasiado largo: {languages}.",
-		tooLongChip: "Demasiado largo"
+		tooLongChip: "Demasiado largo",
+		outdatedTitle: "Las traducciones no están actualizadas",
+		outdatedMessage: "Has cambiado el texto en {language}. En los idiomas seleccionados los huéspedes seguirían leyendo el texto anterior.",
+		outdatedBack: "Volver a editar",
+		outdatedConfirm: "Actualizar y continuar",
+		outdatedFailed: "No se han podido actualizar las traducciones. Inténtalo de nuevo o vuelve a editar: no se ha guardado nada."
 	}
 });

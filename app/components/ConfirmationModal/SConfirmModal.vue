@@ -30,6 +30,16 @@
 					<p class="my-0 text-muted" v-html="resolvedMessage" />
 				</div>
 			</slot>
+			<UAlert
+				v-if="actionFailed"
+				role="alert"
+				color="error"
+				variant="subtle"
+				icon="ph:warning-circle"
+				:description="errorMessage || t('sConfirmModal.actionFailed')"
+				class="mt-3"
+				data-slot="error"
+			/>
 		</template>
 
 		<!-- Footer: user override or default cancel/confirm buttons -->
@@ -58,11 +68,11 @@
 		destructive: false
 	});
 
-	const { t } = useLocale();
-
 	const emit = defineEmits<ModalEmits & { close: [value: boolean] }>();
 
 	const slots = defineSlots<ModalSlots>();
+
+	const { t } = useLocale();
 
 	const defaultModalProps: SConfirmModalProps["modalProps"] = {
 		dismissible: false,
@@ -72,10 +82,15 @@
 		}
 	};
 
+	// The action under way: the buttons wait and the modal cannot be closed until it answers
+	const running = ref(false);
+	const actionFailed = ref(false);
+
 	const resolvedModalProps = computed(() => {
 		return {
 			...defaultModalProps,
-			...props.modalProps
+			...props.modalProps,
+			...(running.value ? { dismissible: false, close: false } : {})
 		};
 	});
 
@@ -107,7 +122,7 @@
 		return {
 			...defaults,
 			...stripOnClick(props.confirmProps),
-			loading: props.loading || (props.confirmProps?.loading ?? false)
+			loading: props.loading || running.value || (props.confirmProps?.loading ?? false)
 		};
 	});
 
@@ -121,7 +136,7 @@
 		return {
 			...defaults,
 			...stripOnClick(props.cancelProps),
-			disabled: props.loading || (props.cancelProps?.disabled ?? false)
+			disabled: props.loading || running.value || (props.cancelProps?.disabled ?? false)
 		};
 	});
 
@@ -131,10 +146,16 @@
 			return;
 		}
 
+		// A failed action is not a confirmation: the modal stays open with the error, to try again or cancel
+		running.value = true;
+		actionFailed.value = false;
 		try {
 			await props.action();
-		} finally {
 			emit("close", true);
+		} catch {
+			actionFailed.value = true;
+		} finally {
+			running.value = false;
 		}
 	}
 

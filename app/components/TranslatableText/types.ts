@@ -220,11 +220,13 @@ export interface STranslatableTextExposed {
 	updateOutdated: () => Promise<void>
 }
 
-/** What each STranslatableText shares with the `useTranslatableTextGroup` of the form around it. */
+/**
+ * What a mounted STranslatableText tells the `useTranslatableTextGroup` around it: only what is not in its v-model
+ * (the group reads everything else from the texts the page passes).
+ */
 export interface TranslatableTextGroupField {
-	outdated: Readonly<Ref<readonly string[]>>
-	blocked: Readonly<Ref<boolean>>
-	updateOutdated: () => Promise<void>
+	pending: Readonly<Ref<readonly string[]>>
+	failed: Readonly<Ref<readonly string[]>>
 }
 
 export interface TranslatableTextGroupContext {

@@ -54,7 +54,7 @@ function withActive(value: TranslatableText, codes: readonly string[], on: boole
  * edited by hand while the call was under way keeps the hand edit; one that did not come back is
  * reported and keeps what it had.
  */
-function withTranslations(
+export function withTranslations(
 	value: TranslatableText,
 	sent: string,
 	codes: readonly string[],

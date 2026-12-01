@@ -75,7 +75,8 @@ export default extendSmartnessLocale(en, {
 	sConfirmModal: {
 		message: "Are you sure?",
 		confirm: "Confirm",
-		cancel: "Cancel"
+		cancel: "Cancel",
+		actionFailed: "Something went wrong. Try again."
 	},
 	sTranslatableText: {
 		primary: "Primary",
@@ -95,7 +96,6 @@ export default extendSmartnessLocale(en, {
 		requiredEmpty: "This text is required in {language}.",
 		staleTitle: "The source content has changed",
 		staleMessage: "Update the translations for all languages so this one matches the text guests read in {language}.",
-		saveStaleMessage: "Update the translations for all languages before saving, so they match the text you wrote.",
 		failed: "These translations could not be generated: {languages}.",
 		refineFailed: "The text could not be rewritten.",
 		manageTitle: "Manage languages",
@@ -109,6 +109,11 @@ export default extendSmartnessLocale(en, {
 		clearAllConfirm: "Clear all",
 		characterCount: "{count} / {max} characters",
 		tooLong: "Use at most {max} characters per language. Too long: {languages}.",
-		tooLongChip: "Too long"
+		tooLongChip: "Too long",
+		outdatedTitle: "The translations are out of date",
+		outdatedMessage: "You changed the text in {language}. In the selected languages guests would still read the previous text.",
+		outdatedBack: "Back to editing",
+		outdatedConfirm: "Update and continue",
+		outdatedFailed: "The translations could not be updated. Try again or go back to editing: nothing was saved."
 	}
 });

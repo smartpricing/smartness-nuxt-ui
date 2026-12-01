@@ -76,6 +76,7 @@ export interface SmartnessMessages {
 		message: string
 		confirm: string
 		cancel: string
+		actionFailed: string
 	}
 	sTranslatableText: {
 		primary: string
@@ -95,7 +96,6 @@ export interface SmartnessMessages {
 		requiredEmpty: string
 		staleTitle: string
 		staleMessage: string
-		saveStaleMessage: string
 		failed: string
 		refineFailed: string
 		manageTitle: string
@@ -110,6 +110,11 @@ export interface SmartnessMessages {
 		characterCount: string
 		tooLong: string
 		tooLongChip: string
+		outdatedTitle: string
+		outdatedMessage: string
+		outdatedBack: string
+		outdatedConfirm: string
+		outdatedFailed: string
 	}
 }
 
