@@ -95,6 +95,7 @@ export interface SmartnessMessages {
 		requiredEmpty: string
 		staleTitle: string
 		staleMessage: string
+		saveStaleMessage: string
 		failed: string
 		refineFailed: string
 		manageTitle: string

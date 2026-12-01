@@ -95,6 +95,7 @@ export default extendSmartnessLocale(en, {
 		requiredEmpty: "This text is required in {language}.",
 		staleTitle: "The source content has changed",
 		staleMessage: "Update the translations for all languages so this one matches the text guests read in {language}.",
+		saveStaleMessage: "Update the translations for all languages before saving, so they match the text you wrote.",
 		failed: "These translations could not be generated: {languages}.",
 		refineFailed: "The text could not be rewritten.",
 		manageTitle: "Manage languages",

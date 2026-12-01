@@ -1,4 +1,5 @@
 import type { ButtonProps, CheckboxProps, InputProps, SlideoverProps, SwitchProps, TextareaProps } from "@nuxt/ui";
+import type { InjectionKey, Ref } from "vue";
 import type { ConfirmOptions } from "../ConfirmationModal/types";
 
 /**
@@ -218,3 +219,17 @@ export interface STranslatableTextExposed {
 	/** Translates again every outdated language, as "Update translations" does. */
 	updateOutdated: () => Promise<void>
 }
+
+/** What each STranslatableText shares with the `useTranslatableTextGroup` of the form around it. */
+export interface TranslatableTextGroupField {
+	outdated: Readonly<Ref<readonly string[]>>
+	blocked: Readonly<Ref<boolean>>
+	updateOutdated: () => Promise<void>
+}
+
+export interface TranslatableTextGroupContext {
+	/** Returns the function that removes the field again (on unmount). */
+	register: (field: TranslatableTextGroupField) => () => void
+}
+
+export const TRANSLATABLE_TEXT_GROUP: InjectionKey<TranslatableTextGroupContext> = Symbol("translatable-text-group");

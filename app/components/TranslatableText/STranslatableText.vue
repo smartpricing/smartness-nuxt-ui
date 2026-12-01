@@ -318,11 +318,12 @@
 	import { inputIdInjectionKey, useFormField, useLocale } from "@nuxt/ui/composables";
 	import { tv } from "@nuxt/ui/utils/tv";
 	import { createReusableTemplate } from "@vueuse/core";
-	import { computed, inject, provide, shallowRef, useId } from "vue";
+	import { computed, inject, onBeforeUnmount, provide, shallowRef, useId } from "vue";
 	import { useConfirm } from "../../composables/useConfirm";
 	import { languageFlagIcon, SMARTNESS_LANGUAGES } from "../../utils/translatable-text";
 	import STranslatableTextLanguages from "./STranslatableTextLanguages.vue";
 	import STranslatableTextManage from "./STranslatableTextManage.vue";
+	import { TRANSLATABLE_TEXT_GROUP } from "./types";
 	import { buttonProps, tooltipContent, useTranslatableText } from "./useTranslatableText";
 
 	const {
@@ -430,6 +431,10 @@
 	const sourceInvalid = computed(() => fieldInvalid.value || tooLong.value.includes(language.value));
 	// Saving now would store an incomplete text
 	const blocked = computed(() => !!(pending.value.length || failed.value.length || emptyRequired.value.length || tooLong.value.length));
+
+	// A form with useTranslatableTextGroup checks every field inside it on Save, with no ref to each
+	const group = inject(TRANSLATABLE_TEXT_GROUP, null);
+	if (group) onBeforeUnmount(group.register({ outdated, blocked, updateOutdated }));
 
 	const sourceId = useId();
 	const translationId = useId();
