@@ -88,13 +88,14 @@
 	import type { STranslatableTextFieldsProps, TranslatableText, TranslatableTextLanguage } from "./types";
 	import { useLocale } from "@nuxt/ui/composables";
 	import { tv } from "@nuxt/ui/utils/tv";
-	import { computed, provide, shallowRef, watch } from "vue";
+	import { computed, inject, onBeforeUnmount, provide, shallowRef, watch } from "vue";
 	import { useConfirm } from "../../composables/useConfirm";
 	import { languageFlagIcon, SMARTNESS_LANGUAGES, translationLanguages } from "../../utils/translatable-text";
 	import STranslatableTextFieldsItem from "./STranslatableTextFieldsItem.vue";
 	import STranslatableTextLanguages from "./STranslatableTextLanguages.vue";
 	import STranslatableTextManage from "./STranslatableTextManage.vue";
 	import { translatableTextFieldsKey } from "./translatableTextFields";
+	import { TRANSLATABLE_TEXT_GROUP } from "./types";
 
 	// Several texts of one item (SSO-119), e.g. a description, the arrival instructions and the house rules: one
 	// language column, one switch per language for all of them, each field out of date on its own
@@ -315,6 +316,14 @@
 		retryButton: () => retryButton,
 		attributes: () => attributes
 	});
+
+	// Under useTranslatableTextGroup: what is under way or failed in any field, which only the mounted block knows
+	const group = inject(TRANSLATABLE_TEXT_GROUP, null);
+	if (group) {
+		const across = (list: (member: TranslatableTextFieldMember) => readonly string[]) =>
+			computed(() => [...new Set(members.value.flatMap(list))]);
+		onBeforeUnmount(group.register({ pending: across((m) => m.pending()), failed: across((m) => m.failed()) }));
+	}
 
 	const perField = (list: (member: TranslatableTextFieldMember) => readonly string[]) =>
 		Object.fromEntries(members.value.map((m) => [m.key, list(m)]));
