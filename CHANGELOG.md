@@ -1,6 +1,14 @@
 # Changelog
 
 
+## v1.19.3...main
+
+[compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.19.3...main)
+
+### 🚀 Enhancements
+
+- **stranslatabletext:** Add update outdated logic ([d7fa5d7](https://github.com/smartpricing/smartness-nuxt-ui/commit/d7fa5d7))
+
 ## v1.19.2...main
 
 [compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.19.2...main)
