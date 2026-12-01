@@ -95,6 +95,7 @@ export default extendSmartnessLocale(it, {
 		requiredEmpty: "Questo testo è obbligatorio in {language}.",
 		staleTitle: "Il testo di partenza è cambiato",
 		staleMessage: "Aggiorna le traduzioni in tutte le lingue, così questa corrisponde al testo che gli ospiti leggono in {language}.",
+		saveStaleMessage: "Aggiorna le traduzioni in tutte le lingue prima di salvare, così corrispondono al testo che hai scritto.",
 		failed: "Non è stato possibile generare queste traduzioni: {languages}.",
 		refineFailed: "Non è stato possibile riscrivere il testo.",
 		manageTitle: "Gestisci le lingue",
