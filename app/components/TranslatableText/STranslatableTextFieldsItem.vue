@@ -177,7 +177,7 @@
 	} = useTranslatableText({
 		model,
 		languages: context.languages,
-		primaryLanguage: context.language,
+		primaryLanguage: () => context.primaryLanguage(model.value),
 		requiredLanguages: context.requiredLanguages,
 		translate: context.translate,
 		refine: context.refine,

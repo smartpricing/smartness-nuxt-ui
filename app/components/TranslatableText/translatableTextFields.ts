@@ -1,6 +1,6 @@
 import type { ButtonProps } from "@nuxt/ui";
 import type { InjectionKey } from "vue";
-import type { RefineFunction, TranslatableTextAttributes, TranslateFunction } from "./types";
+import type { RefineFunction, TranslatableText, TranslatableTextAttributes, TranslateFunction } from "./types";
 
 /** What one field of STranslatableTextFields tells it */
 export interface TranslatableTextFieldMember {
@@ -20,8 +20,8 @@ export interface TranslatableTextFieldMember {
 /** What STranslatableTextFields shares with its fields: getters, so they follow its props */
 export interface TranslatableTextFieldsContext {
 	register: (member: TranslatableTextFieldMember) => () => void
-	/** The language every field is written in */
-	language: () => string
+	/** The primary language a field reads its text with: the page's once it is written, as the group reads it; the block's while it is empty */
+	primaryLanguage: (text: TranslatableText | undefined) => string
 	languages: () => readonly string[]
 	requiredLanguages: () => readonly string[] | undefined
 	/** The language selected in the column */

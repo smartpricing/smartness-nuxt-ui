@@ -307,7 +307,7 @@
 
 	provide(translatableTextFieldsKey, {
 		register,
-		language: () => language.value,
+		primaryLanguage: (text) => (written(text) ? primaryLanguage : language.value),
 		languages: () => languages.value,
 		requiredLanguages: () => requiredLanguages,
 		current: () => current.value,
