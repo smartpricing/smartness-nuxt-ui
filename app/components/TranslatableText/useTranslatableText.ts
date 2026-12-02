@@ -3,7 +3,7 @@ import type { MaybeRefOrGetter, Ref } from "vue";
 import type { RefineFunction, TranslatableText, TranslatableTextAttributes, TranslatableTextScope, TranslateFunction } from "./types";
 import { refDebounced } from "@vueuse/core";
 import { computed, readonly, ref, toValue, watch } from "vue";
-import { activeLanguages, emptyRequiredTranslations, missingTranslations, outdatedTranslations, staleTranslations, textDigest, translationLanguages } from "../../utils/translatable-text";
+import { activeLanguages, emptyRequiredTranslations, missingTranslations, outdatedTranslations, staleTranslations, textDigest, translationLanguages, writtenLanguage } from "../../utils/translatable-text";
 
 export interface UseTranslatableTextOptions {
 	/** The component's `v-model`: `undefined` is an empty text. */
@@ -54,7 +54,7 @@ function withActive(value: TranslatableText, codes: readonly string[], on: boole
  * edited by hand while the call was under way keeps the hand edit; one that did not come back is
  * reported and keeps what it had.
  */
-function withTranslations(
+export function withTranslations(
 	value: TranslatableText,
 	sent: string,
 	codes: readonly string[],
@@ -88,13 +88,7 @@ export function useTranslatableText(options: UseTranslatableTextOptions) {
 	const { model } = options;
 
 	// Backends often keep only `texts`: with no language, a text already written elsewhere is the source
-	const language = computed(() => {
-		if (model.value?.language) return model.value.language;
-		const primary = toValue(options.primaryLanguage);
-		const texts = model.value?.texts ?? {};
-		if (texts[primary]?.trim()) return primary;
-		return Object.keys(texts).find((code) => texts[code]?.trim()) ?? primary;
-	});
+	const language = computed(() => writtenLanguage(model.value, toValue(options.primaryLanguage)) ?? toValue(options.primaryLanguage));
 	// A blank language is a text not written yet, as `undefined` is: the rules read the language it will be written in
 	const value = computed<TranslatableText>(() => (model.value ? { ...model.value, language: language.value } : { language: language.value, texts: {} }));
 	const scope = computed<TranslatableTextScope>(() => ({

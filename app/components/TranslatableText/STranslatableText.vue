@@ -106,7 +106,7 @@
 						disabled,
 						loading: pending.includes(language),
 						invalid: sourceInvalid,
-						update: (text: string) => setText(language, text)
+						update: (text: string) => setText(language, text),
 					}"
 				>
 					<UTextarea
@@ -202,7 +202,7 @@
 						disabled,
 						loading: pending.includes(current),
 						invalid: invalidTranslation,
-						update: (text: string) => setText(current, text)
+						update: (text: string) => setText(current, text),
 					}"
 				>
 					<UTextarea
@@ -432,9 +432,9 @@
 	// Saving now would store an incomplete text
 	const blocked = computed(() => !!(pending.value.length || failed.value.length || emptyRequired.value.length || tooLong.value.length));
 
-	// A form with useTranslatableTextGroup checks every field inside it on Save, with no ref to each
+	// Under useTranslatableTextGroup: what is under way or failed, which only a mounted text knows (the rest is data)
 	const group = inject(TRANSLATABLE_TEXT_GROUP, null);
-	if (group) onBeforeUnmount(group.register({ outdated, blocked, updateOutdated }));
+	if (group) onBeforeUnmount(group.register({ pending, failed }));
 
 	const sourceId = useId();
 	const translationId = useId();
