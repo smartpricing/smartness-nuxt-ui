@@ -5,7 +5,7 @@ import { useLocale } from "@nuxt/ui/composables";
 import SConfirmModal from "../components/ConfirmationModal/SConfirmModal.vue";
 import { TRANSLATABLE_TEXT_GROUP } from "../components/TranslatableText/types";
 import { withTranslations } from "../components/TranslatableText/useTranslatableText";
-import { emptyRequiredTranslations, outdatedTranslations, staleTranslations } from "../utils/translatable-text";
+import { emptyRequiredTranslations, outdatedTranslations, staleTranslations, writtenLanguage } from "../utils/translatable-text";
 
 /** One text of the page, with what its STranslatableText gets: the group reads and updates the data, not the component */
 export interface TranslatableTextGroupText {
@@ -36,7 +36,7 @@ export interface TranslatableTextGroup {
 	blocked: ComputedRef<boolean>
 	/** Whether any text of the page has an out-of-date translation guests can read */
 	stale: ComputedRef<boolean>
-	/** Translates again every out-of-date translation of the page; true when none is left out of date */
+	/** Translates again every out-of-date translation of the page; true when none is left out of date and nothing blocks saving */
 	update: () => Promise<boolean>
 	/**
 	 * Before the page's main action ("Avanti", "Salva"): true at once when every published translation is up to date.
@@ -57,7 +57,8 @@ export function useTranslatableTextGroup(texts: MaybeRefOrGetter<readonly Transl
 
 	const valueOf = (text: TranslatableTextGroupText): TranslatableText | undefined => {
 		const value = text.model.value;
-		const language = value?.language || text.primaryLanguage;
+		// The component's rule: a text stored without `language` is written in the primary one, or the first with text
+		const language = writtenLanguage(value, text.primaryLanguage);
 		return value && language ? { ...value, language } : undefined;
 	};
 	const scopeOf = (text: TranslatableTextGroupText): TranslatableTextScope =>
@@ -116,7 +117,8 @@ export function useTranslatableTextGroup(texts: MaybeRefOrGetter<readonly Transl
 			await updateText(text);
 			await nextTick();
 		}
-		return !stale.value;
+		// Up to date is not enough: an answer longer than `maxLength` blocks saving as much as an old translation
+		return !stale.value && !blocked.value;
 	}
 
 	// The dialog lives in the app's overlays, not in the page: leaving the page answers no
@@ -136,7 +138,8 @@ export function useTranslatableTextGroup(texts: MaybeRefOrGetter<readonly Transl
 		const modal = overlay.create(SConfirmModal, { destroyOnClose: true });
 		open = modal;
 		try {
-			return await modal.open({
+			// × closes the modal with no answer: only "Aggiorna e continua" is a yes
+			return (await modal.open({
 				message: t("sTranslatableText.outdatedMessage", { language }),
 				headerIcon: "ph:warning",
 				errorMessage: t("sTranslatableText.outdatedFailed"),
@@ -144,9 +147,9 @@ export function useTranslatableTextGroup(texts: MaybeRefOrGetter<readonly Transl
 				confirmProps: { label: t("sTranslatableText.outdatedConfirm"), icon: "ph:magic-wand", ...options.confirmProps },
 				cancelProps: { label: t("sTranslatableText.outdatedBack"), ...options.cancelProps },
 				action: async () => {
-					if (!(await update())) throw new Error("Translations still out of date");
+					if (!(await update())) throw new Error("Translations still out of date or blocked");
 				}
-			});
+			})) === true;
 		} finally {
 			open = null;
 		}

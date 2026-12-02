@@ -8,6 +8,17 @@ import { countryFlagIcon } from "./countryFlag";
 const hasText = (value: TranslatableText) => !!value.texts[value.language]?.trim();
 
 /**
+ * The language a text is written in. Backends often keep only `texts`: with no `language` stored, the primary
+ * language when it has text, otherwise the first language with text, otherwise the primary one.
+ */
+export function writtenLanguage(value: Partial<TranslatableText> | undefined, primaryLanguage: string | undefined): string | undefined {
+	if (value?.language) return value.language;
+	const texts = value?.texts ?? {};
+	if (primaryLanguage && texts[primaryLanguage]?.trim()) return primaryLanguage;
+	return Object.keys(texts).find((code) => texts[code]?.trim()) ?? primaryLanguage;
+}
+
+/**
  * A short fingerprint of a text, kept with each translation in `digests`: enough to tell that the
  * text moved on, without a copy of it. FNV-1a, 32 bit, on the trimmed text.
  */

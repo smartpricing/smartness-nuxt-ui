@@ -146,14 +146,16 @@
 			return;
 		}
 
-		// A failed action is not a confirmation: the modal stays open with the error, to try again or cancel
+		// A failed action is not a confirmation: the modal stays open with the error, to try again or cancel, and the error
+		// still reaches the app's error handler (and Sentry), as it did through UButton's click
 		running.value = true;
 		actionFailed.value = false;
 		try {
 			await props.action();
 			emit("close", true);
-		} catch {
+		} catch (error) {
 			actionFailed.value = true;
+			throw error;
 		} finally {
 			running.value = false;
 		}

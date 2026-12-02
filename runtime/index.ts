@@ -65,7 +65,8 @@ export {
 	SMARTNESS_LANGUAGES,
 	staleTranslations,
 	textDigest,
-	translationLanguages
+	translationLanguages,
+	writtenLanguage
 } from "../app/utils/translatable-text";
 export { tv } from "@nuxt/ui/utils/tv";
 export type * from "@vueuse/core";
