@@ -114,6 +114,14 @@ export default extendSmartnessLocale(en, {
 		outdatedMessage: "You changed the text in {language}. In the selected languages guests would still read the previous text.",
 		outdatedBack: "Back to editing",
 		outdatedConfirm: "Update and continue",
-		outdatedFailed: "The translations could not be updated. Try again or go back to editing: nothing was saved."
+		outdatedFailed: "The translations could not be updated. Try again or go back to editing: nothing was saved.",
+		optional: "(optional)",
+		fieldsTitle: "Texts in {language}",
+		fieldsPrimary: "Source language: editing a field makes only its own translations out of date.",
+		fieldsSummary: "Fields to update: {n} of {total}.",
+		fieldsUpToDate: "Every field is up to date.",
+		fieldsStale: "Fields to update: {n}",
+		fieldStale: "The {language} text has changed: this field is out of date.",
+		updateField: "Update this field"
 	}
 });

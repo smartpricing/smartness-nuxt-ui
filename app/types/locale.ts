@@ -115,6 +115,14 @@ export interface SmartnessMessages {
 		outdatedBack: string
 		outdatedConfirm: string
 		outdatedFailed: string
+		optional: string
+		fieldsTitle: string
+		fieldsPrimary: string
+		fieldsSummary: string
+		fieldsUpToDate: string
+		fieldsStale: string
+		fieldStale: string
+		updateField: string
 	}
 }
 
