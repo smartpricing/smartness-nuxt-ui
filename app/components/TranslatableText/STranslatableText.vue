@@ -106,7 +106,7 @@
 						disabled,
 						loading: pending.includes(language),
 						invalid: sourceInvalid,
-						update: (text: string) => setText(language, text)
+						update: (text: string) => setText(language, text),
 					}"
 				>
 					<UTextarea
@@ -202,7 +202,7 @@
 						disabled,
 						loading: pending.includes(current),
 						invalid: invalidTranslation,
-						update: (text: string) => setText(current, text)
+						update: (text: string) => setText(current, text),
 					}"
 				>
 					<UTextarea
