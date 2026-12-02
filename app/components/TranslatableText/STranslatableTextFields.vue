@@ -90,7 +90,7 @@
 	import { tv } from "@nuxt/ui/utils/tv";
 	import { computed, inject, onBeforeUnmount, provide, shallowRef, watch } from "vue";
 	import { useConfirm } from "../../composables/useConfirm";
-	import { languageFlagIcon, SMARTNESS_LANGUAGES, translationLanguages } from "../../utils/translatable-text";
+	import { languageFlagIcon, SMARTNESS_LANGUAGES, translationLanguages, writtenLanguage } from "../../utils/translatable-text";
 	import STranslatableTextFieldsItem from "./STranslatableTextFieldsItem.vue";
 	import STranslatableTextLanguages from "./STranslatableTextLanguages.vue";
 	import STranslatableTextManage from "./STranslatableTextManage.vue";
@@ -143,8 +143,13 @@
 	const { t, code: localeCode } = useLocale();
 	const { confirm } = useConfirm();
 
-	// Every field is written in the same language: the first one written sets it for the ones still empty
-	const language = computed(() => fields.map((field) => model.value?.[field.key]?.language).find(Boolean) || primaryLanguage);
+	// Every field is written in the same language: the first one written sets it for the ones still empty, read with the
+	// rule STranslatableText and the group use (a field stored with only `texts` is written in its first language with text)
+	const written = (text: TranslatableText | undefined) => !!text && (!!text.language || Object.values(text.texts).some((value) => value?.trim()));
+	const language = computed(() => {
+		const first = fields.map((field) => model.value?.[field.key]).find(written);
+		return (first && writtenLanguage(first, primaryLanguage)) || primaryLanguage;
+	});
 
 	const members = shallowRef<TranslatableTextFieldMember[]>([]);
 	function register(member: TranslatableTextFieldMember) {
