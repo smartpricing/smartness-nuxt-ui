@@ -36,12 +36,16 @@ export interface TranslatableTextGroup {
 	blocked: ComputedRef<boolean>
 	/** Whether any text of the page has an out-of-date translation guests can read */
 	stale: ComputedRef<boolean>
-	/** Translates again every out-of-date translation of the page; true when none is left out of date and nothing blocks saving */
+	/**
+	 * Translates again every out-of-date translation of the page; true when none is left out of date and nothing blocks
+	 * saving. Rejects with the service's error when a translation call fails.
+	 */
 	update: () => Promise<boolean>
 	/**
 	 * Before the page's main action ("Avanti", "Salva"): true at once when every published translation is up to date.
-	 * Otherwise one dialog for the whole page: "Aggiorna e continua" updates them all and answers true; "Torna alla
-	 * modifica", × or Esc answer false. A failed update keeps the dialog open with the error.
+	 * Otherwise one dialog for the whole page: "Aggiorna e continua" updates them all and answers whether saving can go
+	 * on (false when a text is still blocked, e.g. an answer over `maxLength`, which its field then shows); "Torna alla
+	 * modifica" or × answer false. A failed translation call keeps the dialog open with the error.
 	 */
 	ensureUpToDate: (options?: TranslatableTextGroupConfirmOptions) => Promise<boolean>
 }
@@ -99,12 +103,8 @@ export function useTranslatableTextGroup(texts: MaybeRefOrGetter<readonly Transl
 		const sent = asking.texts[asking.language] ?? "";
 		const codes = outdatedTranslations(asking, scopeOf(text));
 		const asked = Object.fromEntries(codes.map((code) => [code, asking.texts[code]]));
-		let answer: Record<string, string> = {};
-		try {
-			answer = await text.translate({ text: sent, from: asking.language, to: codes, fresh: true });
-		} catch {
-			return;
-		}
+		// A failed call rejects with the service's own error: the dialog shows it, and the app's error handler gets the cause
+		const answer = await text.translate({ text: sent, from: asking.language, to: codes, fresh: true });
 		const now = valueOf(text);
 		if (!now || (now.texts[now.language] ?? "").trim() !== sent.trim()) return;
 		text.model.value = withTranslations(now, sent, codes, answer, asked).value;
@@ -139,17 +139,19 @@ export function useTranslatableTextGroup(texts: MaybeRefOrGetter<readonly Transl
 		open = modal;
 		try {
 			// × closes the modal with no answer: only "Aggiorna e continua" is a yes
-			return (await modal.open({
+			const confirmed = (await modal.open({
 				message: t("sTranslatableText.outdatedMessage", { language }),
 				headerIcon: "ph:warning",
 				errorMessage: t("sTranslatableText.outdatedFailed"),
 				modalProps: { title: t("sTranslatableText.outdatedTitle") },
 				confirmProps: { label: t("sTranslatableText.outdatedConfirm"), icon: "ph:magic-wand", ...options.confirmProps },
 				cancelProps: { label: t("sTranslatableText.outdatedBack"), ...options.cancelProps },
+				// Only a failed call is an error: a text still blocked after the update is answered below, not thrown
 				action: async () => {
-					if (!(await update())) throw new Error("Translations still out of date or blocked");
+					await update();
 				}
 			})) === true;
+			return confirmed && !stale.value && !blocked.value;
 		} finally {
 			open = null;
 		}
