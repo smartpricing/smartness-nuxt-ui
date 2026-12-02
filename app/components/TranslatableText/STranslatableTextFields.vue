@@ -214,10 +214,12 @@
 	let latest: Record<string, TranslatableText | undefined> = {};
 	watch(model, (value) => (latest = value ?? {}), { immediate: true, flush: "sync" });
 	function setField(key: string, text: TranslatableText | undefined) {
-		// A field written for the first time takes the languages switched off in the block: it would publish them otherwise
-		// (not the ones the block is switching right now: that write is the switch itself)
+		// Every write takes the languages the block shows off, or a field missing them would publish them: one that arrives
+		// empty (`{ texts: {} }`) or joins later with them on. Only the block turns a language on, through `setActive`,
+		// so the languages it is switching right now are left to that write
 		const off = switchedOff.value.filter((code) => !switching.includes(code));
-		if (text && !latest[key] && off.length) text = { ...text, inactive: [...new Set([...(text.inactive ?? []), ...off])] };
+		const inactive = text?.inactive ?? [];
+		if (text && off.some((code) => !inactive.includes(code))) text = { ...text, inactive: [...new Set([...inactive, ...off])] };
 		latest = { ...latest, [key]: text };
 		model.value = latest;
 	}

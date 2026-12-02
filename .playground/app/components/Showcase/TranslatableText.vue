@@ -417,8 +417,9 @@
 			{ en: "A two-bedroom house in the heart of Rome. High ceilings and a fully equipped kitchen.", es: "Casa de dos dormitorios en el corazón de Roma. Techos altos y cocina equipada.", fr: "Maison de deux chambres au cœur de Rome.", de: "Haus mit zwei Schlafzimmern im Herzen Roms." },
 			true
 		),
-		// Empty: once written it takes the languages switched off in the block (German), as the other fields have it
-		arrival: undefined,
+		// Stored empty, as a backend keeping only `texts` sends it: once written it takes the languages switched off in the
+		// block (German), as the other fields have it
+		arrival: { language: "", texts: {} },
 		rules: translatedFrom(
 			"Vietato fumare. Niente feste. Silenzio dopo le 22:00.",
 			"Vietato fumare. Niente feste.",
