@@ -166,10 +166,11 @@
 
 	const keepSelectable = (value: DateValue | undefined) => (value && isSelectableDate(value) ? value : undefined);
 
-	// The calendar never starts a range from a rejected typed date
+	// The calendar never starts a range from a rejected typed date, nor gets a reversed one (it errors on every render)
 	const calendarRange = computed<DateRange>(() => {
 		const start = keepSelectable(dateRange.value?.start);
 		const end = keepSelectable(dateRange.value?.end);
+		if (start && end && start.compare(end) > 0) return { start, end: undefined };
 		return start || end ? { start, end } : undefined;
 	});
 
