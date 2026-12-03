@@ -9,9 +9,22 @@
 		</template>
 
 		<template #sidebar-footer="{ collapsed }">
-			<span class="w-full truncate text-center font-mono text-xs text-dimmed" data-testid="playground-layer-version">
-				<template v-if="!collapsed">Layer v</template>{{ layerVersion }}
-			</span>
+			<USlideover title="Changelog" :ui="{ content: 'max-w-2xl' }">
+				<UButton
+					variant="link"
+					color="neutral"
+					size="xs"
+					block
+					class="font-mono text-dimmed"
+					data-testid="playground-layer-version"
+				>
+					{{ collapsed ? layerVersion : `Layer v${layerVersion}` }}
+				</UButton>
+
+				<template #body>
+					<MDC :value="changelog" />
+				</template>
+			</USlideover>
 		</template>
 
 		<SNavigationPage>
@@ -66,8 +79,11 @@
 	import type { BreadcrumbItem, DropdownMenuItem, NavigationMenuItem, TabsItem } from "@nuxt/ui";
 	import type { SuiteProduct } from "../../../app/types/suite";
 	import { useSections } from "~/composables/useSections";
+	import changelogSource from "../../../CHANGELOG.md?raw";
 
 	const { layerVersion } = useRuntimeConfig().public;
+	// The slideover title already says "Changelog"
+	const changelog = changelogSource.replace(/^# Changelog\s*/, "");
 
 	const currentProduct = ref<SuiteProduct>("pms");
 
