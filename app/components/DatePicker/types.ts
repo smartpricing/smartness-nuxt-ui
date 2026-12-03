@@ -33,6 +33,8 @@ export interface SDateInputBaseProps {
 	closeOnSelect?: boolean
 	/** Icon of the calendar button. */
 	icon?: string
+	/** Commit typed dates on focus out instead of on every keystroke. */
+	lazy?: boolean
 	size?: InputDateProps["size"]
 	color?: InputDateProps["color"]
 	variant?: InputDateProps["variant"]
@@ -87,8 +89,6 @@ export interface SRangeDatePickerProps extends SDateInputBaseProps {
 	presets?: DateRangePreset[]
 	/** Keep the built-in presets (five per segment); `false` lists only `presets`. */
 	defaultPresets?: boolean
-	/** Commit typed dates on focus out instead of on every keystroke. */
-	lazy?: boolean
 }
 
 /** Span the navigator steps through: one day, or seven days. */

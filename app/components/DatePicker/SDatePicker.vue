@@ -1,9 +1,10 @@
 <template>
 	<UInputDate
 		ref="inputDate"
-		v-model="internalDate"
+		:model-value="internalDate"
 		:locale="dateLocale"
 		granularity="day"
+		:range="false"
 		:min-value="minDate"
 		:max-value="maxDate"
 		:is-date-unavailable="isInputDateUnavailable"
@@ -15,6 +16,8 @@
 		:highlight="props.highlight"
 		:ui="inputUi"
 		data-testid="date-picker-input"
+		@update:model-value="handleInputUpdate"
+		@blur="handleBlur()"
 	>
 		<template #trailing>
 			<UButton
@@ -119,14 +122,31 @@
 
 	// A typed out-of-bounds date stays on screen (flagged invalid) but never reaches the model
 	const rejectedDate = shallowRef<DateValue>();
+	// null = no pending edit (lazy mode buffer, committed on focus out); the wrapper keeps a cleared input apart
+	const pendingDate = shallowRef<{ value: DateValue | undefined } | null>(null);
 
 	const internalDate = computed<DateValue | undefined>({
-		get: () => rejectedDate.value ?? safeParseDate(model.value),
+		get: () => (pendingDate.value ? pendingDate.value.value : rejectedDate.value ?? safeParseDate(model.value)),
 		set: (value) => {
+			pendingDate.value = null;
 			rejectedDate.value = value && !isSelectableDate(value) ? value : undefined;
 			model.value = value && !rejectedDate.value ? toCalendarDate(value).toString() : undefined;
 		}
 	});
+
+	const handleInputUpdate = (value: DateValue | null | undefined) => {
+		if (props.lazy) {
+			pendingDate.value = { value: value ?? undefined };
+			return;
+		}
+		internalDate.value = value ?? undefined;
+	};
+
+	// UInputDate emits blur only when focus leaves the whole field (segments and trailing buttons included)
+	const handleBlur = () => {
+		if (!pendingDate.value) return;
+		internalDate.value = pendingDate.value.value;
+	};
 
 	const setToday = (close: () => void) => {
 		internalDate.value = getTodayCalendarDate();

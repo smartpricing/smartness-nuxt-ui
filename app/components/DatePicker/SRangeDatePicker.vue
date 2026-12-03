@@ -17,7 +17,7 @@
 		:ui="inputUi"
 		data-testid="range-date-picker-input"
 		@update:model-value="handleInputUpdate"
-		@focusout="handleFocusOut"
+		@blur="handleBlur()"
 	>
 		<template #trailing>
 			<UButton
@@ -205,10 +205,9 @@
 		if (props.closeOnSelect && value?.start && value.end) close();
 	};
 
-	const handleFocusOut = (event: FocusEvent) => {
+	// UInputDate emits blur only when focus leaves the whole field (segments and trailing buttons included)
+	const handleBlur = () => {
 		if (!pendingRange.value) return;
-		const root = event.currentTarget as HTMLElement;
-		if (event.relatedTarget instanceof Node && root.contains(event.relatedTarget)) return;
 		commitRange(pendingRange.value);
 	};
 
