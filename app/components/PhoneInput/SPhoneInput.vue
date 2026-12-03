@@ -2,11 +2,12 @@
 	<UFieldGroup>
 		<USelectMenu
 			v-bind="resolvedSelectMenuProps"
-			v-model="countryCode"
+			:model-value="countryCode"
 			:items="phoneCodes"
 			value-key="code"
 			:clear="false"
 			:filter-fields="['name', 'code', 'dialCode']"
+			@update:model-value="selectCountry($event)"
 		>
 			<UIcon :name="flagIcon" class="size-5 shrink-0" /> &nbsp;
 			<span class="text-sm text-muted">
@@ -23,9 +24,11 @@
 		</USelectMenu>
 
 		<UInput
+			ref="input"
 			v-bind="resolvedInputProps"
-			v-model="localPhone"
 			v-maska="mask"
+			:model-value="localPhone"
+			@update:model-value="typePhone($event)"
 		/>
 	</UFieldGroup>
 </template>
@@ -33,7 +36,7 @@
 <script setup lang="ts">
 	import type { InputProps, SelectMenuProps } from "@nuxt/ui";
 	import { vMaska } from "maska/vue";
-	import { computed, ref, watch } from "vue";
+	import { computed, ref, useTemplateRef, watch } from "vue";
 	import { countryFlagIcon } from "../../utils/countryFlag";
 	import codes from "./phone-codes.json" with { type: "json" };
 
@@ -44,10 +47,15 @@
 		mask: string
 	}
 
-	const { locale = "en", selectMenuProps, inputProps } = defineProps<{
+	const { locale = "en", selectMenuProps, inputProps, dialCode = true } = defineProps<{
 		locale?: string
 		selectMenuProps?: SelectMenuProps<PhoneCodeItem[]>
 		inputProps?: InputProps
+		/**
+		 * Writes the dial code in the value (`+390461123456`). When false, a number of the country passed on mount is
+		 * written local (`0461123456`); one of another country keeps its dial code.
+		 */
+		dialCode?: boolean
 	}>();
 
 	const NON_DIGIT_RE = /\D/g;
@@ -105,16 +113,19 @@
 		};
 	});
 
+	const input = useTemplateRef("input");
+	// The consumer's own country, read before an incoming `+…` value moves the selection
+	const homeCountry = countryCode.value;
 	const localPhone = ref<string>("");
-	let internalUpdate = false;
+	// The last value written from here: it already matches what is shown, so it is not parsed again
+	let written: string | undefined;
 
-	// Parse incoming modelValue → set countryCode + localPhone
+	// Parse incoming modelValue → set countryCode + localPhone (never writes modelValue back)
 	watch(modelValue, (val) => {
-		if (internalUpdate) return;
+		if (val === written) return;
+		written = undefined;
 		if (!val) {
-			internalUpdate = true;
 			localPhone.value = "";
-			internalUpdate = false;
 			return;
 		}
 
@@ -122,28 +133,35 @@
 		if (val.startsWith("+")) {
 			const match = sortedDialCodes.find((c) => digits.startsWith(c.digits));
 			if (match) {
-				internalUpdate = true;
 				countryCode.value = match.code;
 				localPhone.value = digits.slice(match.digits.length);
-				internalUpdate = false;
 				return;
 			}
 		}
 		// No prefix or no match → local number only
-		internalUpdate = true;
 		localPhone.value = digits;
-		internalUpdate = false;
 	}, { immediate: true });
 
-	// Emit modelValue when localPhone or countryCode change
-	watch([localPhone, countryCode], () => {
-		if (internalUpdate) return;
+	// Only an edit writes modelValue: the stored value stays as it is until the user changes the number or the country
+	// The country comes as an argument: a v-model:country-code bound by the parent updates only after it re-renders
+	function writePhone(code: string | undefined) {
 		const raw = localPhone.value.replace(NON_DIGIT_RE, "");
-		if (!raw) {
-			modelValue.value = "";
-			return;
-		}
-		const dialCode = country.value?.dialCode || "";
-		modelValue.value = dialCode ? `${dialCode}${raw}` : raw;
-	});
+		const dial = codes.find((c) => c.code === code)?.dialCode || "";
+		const prefix = !dialCode && code === homeCountry ? "" : dial;
+		written = raw && prefix ? `${prefix}${raw}` : raw;
+		modelValue.value = written;
+	}
+
+	// maska also reformats (and may cut) the number on mount, on external changes and when the mask follows another
+	// country: only typing in the field counts, so the full number survives a country switched back and forth
+	function typePhone(value: string | number | null | undefined) {
+		if (!input.value?.inputRef || document.activeElement !== input.value.inputRef) return;
+		localPhone.value = String(value ?? "");
+		writePhone(countryCode.value);
+	}
+
+	function selectCountry(code: string) {
+		countryCode.value = code;
+		if (localPhone.value) writePhone(code);
+	}
 </script>
