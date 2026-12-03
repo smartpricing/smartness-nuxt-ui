@@ -1,6 +1,32 @@
 # Changelog
 
 
+## v1.19.4...main
+
+[compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.19.4...main)
+
+### 🚀 Enhancements
+
+- **translatable-text:** UseTranslatableTextGroup reads the page's texts, one SConfirmModal before the main action (SSO-118) ([acb9514](https://github.com/smartpricing/smartness-nuxt-ui/commit/acb9514))
+- **translatable-text:** STranslatableTextFields, several texts per language in one block (SSO-119) ([0d38fe5](https://github.com/smartpricing/smartness-nuxt-ui/commit/0d38fe5))
+- **translatable-text:** STranslatableTextFields tells the group what is under way or failed in its fields (SSO-119) ([40d6152](https://github.com/smartpricing/smartness-nuxt-ui/commit/40d6152))
+- **sphoneinput:** Optional prefix opt out and fix binding ([0bd9916](https://github.com/smartpricing/smartness-nuxt-ui/commit/0bd9916))
+
+### 🩹 Fixes
+
+- **translatable-text:** The group's update answers whether anything still blocks, × answers no, one written-language rule; SConfirmModal rethrows a failed action (SSO-118) ([e9546ad](https://github.com/smartpricing/smartness-nuxt-ui/commit/e9546ad))
+- **translatable-text:** STranslatableTextFields addresses German users with Sie (SSO-119) ([0877f80](https://github.com/smartpricing/smartness-nuxt-ui/commit/0877f80))
+- **translatable-text:** STranslatableTextFields fills the language rows' tooLong from main (SSO-119) ([0e4cfcf](https://github.com/smartpricing/smartness-nuxt-ui/commit/0e4cfcf))
+- **translatable-text:** STranslatableTextFields seeds a new field's switched-off languages, names the language mid-sentence, takes ui (SSO-119) ([e17deec](https://github.com/smartpricing/smartness-nuxt-ui/commit/e17deec))
+- **translatable-text:** Every write of a field takes the languages the block shows off, also when it arrives empty (SSO-119) ([0f6d300](https://github.com/smartpricing/smartness-nuxt-ui/commit/0f6d300))
+- **translatable-text:** STranslatableTextFields reads the written language with the component's rule (SSO-119) ([4a56cdb](https://github.com/smartpricing/smartness-nuxt-ui/commit/4a56cdb))
+- **translatable-text:** A text still blocked after the update answers no instead of an error (SSO-118) ([dee498b](https://github.com/smartpricing/smartness-nuxt-ui/commit/dee498b))
+- **translatable-text:** A written field of STranslatableTextFields reads its language as the group does (SSO-119) ([760ceef](https://github.com/smartpricing/smartness-nuxt-ui/commit/760ceef))
+
+### 🎨 Styles
+
+- **translatable-text:** Trailing commas in the field slot props, as the lint asks (SSO-118) ([ab3b75e](https://github.com/smartpricing/smartness-nuxt-ui/commit/ab3b75e))
+
 ## v1.19.3...main
 
 [compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.19.3...main)
