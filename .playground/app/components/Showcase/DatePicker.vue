@@ -356,6 +356,12 @@
 				With <code>lazy</code>, typed dates are committed on focus out instead of on every keystroke — useful when the model drives a fetch.
 			</p>
 			<div class="max-w-sm space-y-2">
+				<SDatePicker v-model:date="lazyDate" lazy />
+				<div class="text-xs text-muted">
+					Value: {{ lazyDate ?? "undefined" }}
+				</div>
+			</div>
+			<div class="max-w-sm space-y-2">
 				<SRangeDatePicker
 					v-model:start="lazyRange.start"
 					v-model:end="lazyRange.end"
@@ -1288,6 +1294,7 @@
 	const presetRange4 = reactive<IsoRange>({});
 	const maxRange = reactive<IsoRange>({});
 	const partialRange = reactive<IsoRange>({});
+	const lazyDate = ref<string>();
 	const lazyRange = reactive<IsoRange>({});
 	const pagedRange = reactive<IsoRange>({});
 
@@ -1470,7 +1477,7 @@
 		{ prop: "showPresets", type: "boolean | \"past\" | \"future\"", description: "SRangeDatePicker — preset sidebar, both segments or one", default: "false" },
 		{ prop: "presets", type: "DateRangePreset[]", description: "SRangeDatePicker — extra presets merged into their segment" },
 		{ prop: "defaultPresets", type: "boolean", description: "SRangeDatePicker — keep the five built-in presets per segment", default: "true" },
-		{ prop: "lazy", type: "boolean", description: "SRangeDatePicker — commit typed dates on focus out", default: "false" },
+		{ prop: "lazy", type: "boolean", description: "SDatePicker, SRangeDatePicker — commit typed dates on focus out", default: "false" },
 		{ prop: "period / weekAnchor", type: "\"day\" | \"week\" / \"week-start\" | \"from-selection\"", description: "SDateNavigator — step and label span", default: "\"day\" / \"from-selection\"" },
 		{ prop: "todayButton / format", type: "boolean / (date) => string", description: "SDateNavigator — \"Today\" button, custom label", default: "true" },
 		{ prop: "@change", type: "event", description: "SRangeDatePicker — once per complete range" },
