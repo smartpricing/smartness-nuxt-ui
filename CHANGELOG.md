@@ -1,6 +1,19 @@
 # Changelog
 
 
+## v1.20.2
+
+[compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.1...v1.20.2)
+
+### 🚀 Enhancements
+
+- **playground:** Open the changelog from the layer version ([280634d](https://github.com/smartpricing/smartness-nuxt-ui/commit/280634d))
+
+### 🩹 Fixes
+
+- **release:** Name changelog sections after the released version ([ad8fa06](https://github.com/smartpricing/smartness-nuxt-ui/commit/ad8fa06))
+- **sdatepicker:** Handle focusout better ([2b29015](https://github.com/smartpricing/smartness-nuxt-ui/commit/2b29015))
+
 ## v1.20.1
 
 [compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.0...v1.20.1)
