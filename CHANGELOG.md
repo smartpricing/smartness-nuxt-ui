@@ -1,6 +1,14 @@
 # Changelog
 
 
+## v1.20.0...main
+
+[compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.0...main)
+
+### 🩹 Fixes
+
+- **srangedatepicker:** Handle inverted range error ([b8352b9](https://github.com/smartpricing/smartness-nuxt-ui/commit/b8352b9))
+
 ## v1.19.4...main
 
 [compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.19.4...main)
