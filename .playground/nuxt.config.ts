@@ -7,6 +7,10 @@ export default defineNuxtConfig({
 	modules: [
 		"@nuxtjs/i18n"
 	],
+	// Installs @nuxtjs/mdc for the playground only: <MDC> renders the changelog in the sidebar footer
+	ui: {
+		mdc: true
+	},
 	i18n: {
 		locales: [{ code: "en", language: "en-US", file: "en.json" }],
 		defaultLocale: "en",
