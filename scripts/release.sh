@@ -43,7 +43,8 @@ echo
 
 # --- 2. Generate changelog ----------------------------------------------------
 echo "→ Generating CHANGELOG.md..."
-pnpm exec changelogen --noAuthors --output CHANGELOG.md
+# -r names the section after the new version instead of "<previous>...main"
+pnpm exec changelogen --noAuthors -r "$NEW_VERSION" --output CHANGELOG.md
 echo "✓ CHANGELOG.md updated"
 echo
 
