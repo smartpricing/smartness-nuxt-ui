@@ -232,6 +232,12 @@ export interface STranslatableTextExposed {
 export interface TranslatableTextGroupField {
 	pending: Readonly<Ref<readonly string[]>>
 	failed: Readonly<Ref<readonly string[]>>
+	/** The language the text is written in, to name it in the group's dialog */
+	language?: Readonly<Ref<string>>
+	/** Out-of-date translations guests can read, as the component knows them: none when disabled */
+	stale?: Readonly<Ref<readonly string[]>>
+	/** Translates the out-of-date languages again, as the component's "Update translations" */
+	updateOutdated?: () => Promise<void>
 }
 
 export interface TranslatableTextGroupContext {

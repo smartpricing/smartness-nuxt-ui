@@ -34,7 +34,7 @@ export interface TranslatableTextGroup {
 	 * mounted STranslatableText) a translation under way or failed. Disables the page's main action.
 	 */
 	blocked: ComputedRef<boolean>
-	/** Whether any text of the page has an out-of-date translation guests can read */
+	/** Whether any text of the page, passed or mounted, has an out-of-date translation guests can read */
 	stale: ComputedRef<boolean>
 	/**
 	 * Translates again every out-of-date translation of the page; true when none is left out of date and nothing blocks
@@ -53,7 +53,9 @@ export interface TranslatableTextGroup {
 /**
  * The page's translatable texts, checked together before its main action. It reads the texts the page passes, as
  * UForm validates its state: a text in a hidden tab or under a `v-if` counts as much as one on screen. The
- * STranslatableText below the caller only add what is not in the data: their translations under way or failed.
+ * STranslatableText below the caller add what is not in the data: their translations under way or failed, and the
+ * out-of-date ones of a product that keeps only `texts` (no digests to read). Such a product can pass `() => []` and
+ * rely on the mounted texts alone: a text no longer mounted is not checked.
  */
 export function useTranslatableTextGroup(texts: MaybeRefOrGetter<readonly TranslatableTextGroupText[]>): TranslatableTextGroup {
 	const overlay = useOverlay();
@@ -72,9 +74,10 @@ export function useTranslatableTextGroup(texts: MaybeRefOrGetter<readonly Transl
 		const value = valueOf(text);
 		return !text.disabled && !!value && staleTranslations(value, scopeOf(text)).length > 0;
 	});
-	const stale = computed(() => staleTexts().length > 0);
-
 	const fields = shallowRef<TranslatableTextGroupField[]>([]);
+	const staleFields = () => fields.value.filter((field) => !!field.stale?.value.length);
+	const stale = computed(() => staleTexts().length > 0 || staleFields().length > 0);
+
 	provide(TRANSLATABLE_TEXT_GROUP, {
 		register: (field) => {
 			fields.value = [...fields.value, field];
@@ -117,6 +120,14 @@ export function useTranslatableTextGroup(texts: MaybeRefOrGetter<readonly Transl
 			await updateText(text);
 			await nextTick();
 		}
+		// The mounted texts the data could not tell about: after the ones above, so a text passed and mounted is
+		// translated once
+		for (const field of staleFields()) {
+			await field.updateOutdated?.();
+			await nextTick();
+		}
+		// The component keeps a failed call as `failed` instead of throwing: the dialog has to show it
+		if (fields.value.some((field) => field.failed.value.length)) throw new Error("Translation failed");
 		// Up to date is not enough: an answer longer than `maxLength` blocks saving as much as an old translation
 		return !stale.value && !blocked.value;
 	}
@@ -127,8 +138,9 @@ export function useTranslatableTextGroup(texts: MaybeRefOrGetter<readonly Transl
 
 	async function ensureUpToDate(options: TranslatableTextGroupConfirmOptions = {}) {
 		const first = staleTexts()[0];
-		if (!first) return true;
-		let language = valueOf(first)!.language;
+		const firstField = staleFields()[0];
+		if (!first && !firstField) return true;
+		let language = first ? valueOf(first)!.language : (firstField!.language?.value ?? "");
 		try {
 			language = new Intl.DisplayNames([localeCode.value], { type: "language" }).of(language) ?? language;
 		} catch {
