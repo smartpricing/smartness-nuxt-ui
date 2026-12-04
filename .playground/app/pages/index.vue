@@ -189,6 +189,12 @@
 			description: "Deprecated ECharts-based SDataviz — kept during migration to UChart"
 		},
 		{
+			name: "Form Layout",
+			slug: "form-layout",
+			icon: "ph:sidebar-simple",
+			description: "Slideover body with a fixed section sidebar and a scrolling content column"
+		},
+		{
 			name: "Header",
 			slug: "header",
 			icon: "i-heroicons-bars-3",
