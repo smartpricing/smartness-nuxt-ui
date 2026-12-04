@@ -1,6 +1,14 @@
 # Changelog
 
 
+## v1.20.3
+
+[compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.2...v1.20.3)
+
+### 🚀 Enhancements
+
+- **stransalatabletext:** Expose more data ([b9dbcba](https://github.com/smartpricing/smartness-nuxt-ui/commit/b9dbcba))
+
 ## v1.20.2
 
 [compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.1...v1.20.2)
