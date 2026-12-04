@@ -225,6 +225,11 @@
 				to: "/dataviz"
 			},
 			{
+				label: "Form Layout",
+				icon: "ph:sidebar-simple",
+				to: "/form-layout"
+			},
+			{
 				label: "Header",
 				icon: "i-heroicons-bars-3",
 				to: "/header"

@@ -61,6 +61,7 @@
 		"time-picker": defineAsyncComponent(() => import("../components/Showcase/TimePicker.vue")),
 		charts: defineAsyncComponent(() => import("../components/Showcase/Charts.vue")),
 		dataviz: defineAsyncComponent(() => import("../components/Showcase/Dataviz.vue")),
+		"form-layout": defineAsyncComponent(() => import("../components/Showcase/FormLayout.vue")),
 		header: defineAsyncComponent(() => import("../components/Showcase/Header.vue")),
 		map: defineAsyncComponent(() => import("../components/Showcase/Map.vue")),
 		modal: defineAsyncComponent(() => import("../components/Showcase/Modal.vue")),
