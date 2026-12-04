@@ -1,6 +1,14 @@
 # Changelog
 
 
+## v1.20.4
+
+[compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.3...v1.20.4)
+
+### 🚀 Enhancements
+
+- **stranslatabletext:** Opt out auto translate on mount ([526a90f](https://github.com/smartpricing/smartness-nuxt-ui/commit/526a90f))
+
 ## v1.20.3
 
 [compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.2...v1.20.3)
