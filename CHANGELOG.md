@@ -1,6 +1,14 @@
 # Changelog
 
 
+## v1.20.5
+
+[compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.4...v1.20.5)
+
+### 🚀 Enhancements
+
+- **ui:** Add standard form layout ([cc218a6](https://github.com/smartpricing/smartness-nuxt-ui/commit/cc218a6))
+
 ## v1.20.4
 
 [compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.3...v1.20.4)
