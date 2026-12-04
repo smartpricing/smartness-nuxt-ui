@@ -434,7 +434,9 @@
 
 	// Under useTranslatableTextGroup: what is under way or failed, which only a mounted text knows (the rest is data)
 	const group = inject(TRANSLATABLE_TEXT_GROUP, null);
-	if (group) onBeforeUnmount(group.register({ pending, failed }));
+	// Also what is out of date: a product that keeps only `texts` has no digests in its data for the group to read
+	const groupStale = computed(() => (disabled ? [] : stale.value));
+	if (group) onBeforeUnmount(group.register({ pending, failed, language, stale: groupStale, updateOutdated }));
 
 	const sourceId = useId();
 	const translationId = useId();

@@ -329,7 +329,13 @@
 	if (group) {
 		const across = (list: (member: TranslatableTextFieldMember) => readonly string[]) =>
 			computed(() => [...new Set(members.value.flatMap(list))]);
-		onBeforeUnmount(group.register({ pending: across((m) => m.pending()), failed: across((m) => m.failed()) }));
+		onBeforeUnmount(group.register({
+			pending: across((m) => m.pending()),
+			failed: across((m) => m.failed()),
+			language,
+			stale: across((m) => (disabled ? [] : m.stale())),
+			updateOutdated
+		}));
 	}
 
 	const perField = (list: (member: TranslatableTextFieldMember) => readonly string[]) =>
