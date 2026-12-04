@@ -336,6 +336,7 @@
 		debounce = 1000,
 		disabled = false,
 		emptyTranslations = "keep",
+		autoTranslate = "always",
 		maxLength,
 		sourceTextarea,
 		translationTextarea,
@@ -418,6 +419,7 @@
 		debounce: () => debounce,
 		disabled: () => disabled,
 		blankIsMissing: () => emptyTranslations === "translate",
+		fillOnEdit: () => autoTranslate === "on-edit",
 		onChange: () => {
 			emitFormInput();
 		}

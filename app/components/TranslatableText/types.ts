@@ -137,6 +137,12 @@ export interface STranslatableTextProps {
 	 */
 	emptyTranslations?: "keep" | "translate"
 	/**
+	 * When the missing languages are translated without being asked. `always` (default): also when the text
+	 * loads, e.g. a stored text with empty languages. `on-edit`: only once the user has written the source in
+	 * this session, so opening a form neither calls the service nor changes the text.
+	 */
+	autoTranslate?: "always" | "on-edit"
+	/**
 	 * Maximum characters (Unicode code points) per language: a counter under the text, and every language
 	 * over it is flagged on its chip, named in an error and listed in the exposed `tooLong`.
 	 */

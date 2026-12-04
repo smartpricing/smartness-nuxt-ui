@@ -19,6 +19,8 @@ export interface UseTranslatableTextOptions {
 	disabled: MaybeRefOrGetter<boolean>
 	/** Empty translations count as missing and are translated, instead of staying empty. */
 	blankIsMissing?: MaybeRefOrGetter<boolean>
+	/** Missing languages are filled only for a source the user wrote, not for one the text loads with. */
+	fillOnEdit?: MaybeRefOrGetter<boolean>
 	/** After every edit the component makes to the v-model (not the parent's writes), e.g. to revalidate a form field. */
 	onChange?: () => void
 }
@@ -117,7 +119,11 @@ export function useTranslatableText(options: UseTranslatableTextOptions) {
 		options.onChange?.();
 	}
 
+	// The source as the user last wrote it: another one (loaded, or another item's) fills nothing under `fillOnEdit`
+	let editedSource: string | null = null;
+
 	function setText(code: string, text: string) {
+		if (code === language.value) editedSource = text;
 		write(withText(value.value, code, text));
 		aiWritten.value = without(aiWritten.value, [code]);
 		failed.value = without(failed.value, [code]);
@@ -174,6 +180,7 @@ export function useTranslatableText(options: UseTranslatableTextOptions) {
 	const settledSource = refDebounced(source, () => toValue(options.debounce));
 	const toFill = computed(() => {
 		if (toValue(options.disabled) || !settledSource.value.trim() || settledSource.value !== source.value) return [];
+		if (toValue(options.fillOnEdit) && settledSource.value !== editedSource) return [];
 		const missing = missingTranslations(value.value, scope.value, toValue(options.blankIsMissing) ?? false);
 		return without(missing, [...pending.value, ...failed.value]);
 	});
