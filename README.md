@@ -278,6 +278,14 @@ Every project that uses the new Smartness Nuxt UI can extend and/or override col
 
 If any layer dependencies get updated, the lockfile must be recreated: the playground image installs with `--frozen-lockfile` and fails with `ERR_PNPM_OUTDATED_LOCKFILE` otherwise.
 
+## Release
+
+Run `pnpm release` from an up-to-date `main` with a clean working tree. It bumps the version, updates `CHANGELOG.md`, commits and tags.
+
+`main` is protected by organization rulesets that only accept changes through a pull request, so the direct push is rejected. The script then pushes the release commit to `release/vX.Y.Z`, opens a pull request and merges it with a merge commit. This step needs the [GitHub CLI](https://cli.github.com) (`gh`) installed and authenticated (`gh auth login`).
+
+The tag is pushed last, once `main` holds the release commit, and it triggers `.github/workflows/release.yml` (GitHub release and Slack notification).
+
 ## Playground deploy
 
 The playground runs on Kubernetes at https://ui.smartness.com, deployed on every push to `main`. See [docs/deployment.md](docs/deployment.md).
