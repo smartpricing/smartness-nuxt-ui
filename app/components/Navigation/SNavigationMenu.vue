@@ -4,7 +4,11 @@
 			orientation="vertical"
 			:items="items"
 			:ui="mergedUi"
-		/>
+		>
+			<template v-for="name in forwardedSlots" #[name]="slotProps">
+				<slot :name="name" v-bind="slotProps ?? {}" />
+			</template>
+		</UNavigationMenu>
 		<slot />
 	</div>
 </template>
@@ -16,6 +20,11 @@
 		items: NavigationMenuItem[] | NavigationMenuItem[][]
 		ui?: NavigationMenuProps["ui"]
 	}>();
+
+	const slots = useSlots();
+
+	// Named slots go to UNavigationMenu (#item-label, #item-trailing, …); the default slot renders below the menu.
+	const forwardedSlots = computed(() => Object.keys(slots).filter((name) => name !== "default"));
 
 	const isGrouped = computed(() => Array.isArray(props.items[0]));
 
