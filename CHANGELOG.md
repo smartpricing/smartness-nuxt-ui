@@ -1,6 +1,14 @@
 # Changelog
 
 
+## v1.20.7
+
+[compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.6...v1.20.7)
+
+### 🚀 Enhancements
+
+- **resource-center:** Make btn default gray ([6fa9988](https://github.com/smartpricing/smartness-nuxt-ui/commit/6fa9988))
+
 ## v1.20.6
 
 [compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.5...v1.20.6)
