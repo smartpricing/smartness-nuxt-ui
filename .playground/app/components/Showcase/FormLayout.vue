@@ -1,7 +1,7 @@
 <template>
 	<ShowcasePage
 		title="Form Layout"
-		description="SFormLayout is the body of tabbed editing slideovers: a fixed 200px section sidebar (hidden below lg) and a scrolling content column. Each column pads itself, so the slideover body must have no padding."
+		description="SFormLayout is the body of tabbed editing slideovers: a fixed 250px section sidebar (hidden below lg) and a scrolling content column. Each column pads itself, so the slideover body must have no padding."
 	>
 		<PropsTable :props="propsData" />
 
@@ -67,9 +67,9 @@
 	const name = ref("");
 
 	const sections = [
-		{ id: "general", label: "General", icon: "ph:info" },
-		{ id: "contact", label: "Contact", icon: "ph:user" },
-		{ id: "proposals", label: "Proposals", icon: "ph:list-bullets", error: true }
+		{ id: "general", label: "General information", icon: "ph:info" },
+		{ id: "contact", label: "Contact details", icon: "ph:user" },
+		{ id: "proposals", label: "Proposals, payment terms and cancellation policies for group reservations", icon: "ph:list-bullets", error: true }
 	];
 
 	const items = computed<NavigationMenuItem[]>(() => {
@@ -87,9 +87,10 @@
 	});
 
 	const propsData: PropDefinition[] = [
-		{ prop: "items", type: "NavigationMenuItem[]", description: "Sidebar sections; each item carries its own `active` and `onSelect`. A `trailingIcon` renders red (error marker)." },
+		{ prop: "items", type: "NavigationMenuItem[]", description: "Sidebar sections; each item carries its own `active` and `onSelect`. Long labels wrap left-aligned, up to 3 lines; a clamped label shows the full text in a tooltip. A `trailingIcon` renders red (error marker)." },
 		{ prop: "loading", type: "boolean", description: "Shows a skeleton in the content column instead of the default slot.", default: "false" },
 		{ prop: "navTestid", type: "string", description: "`data-testid` of the sidebar navigation menu." },
+		{ prop: "tooltipContent", type: "TooltipProps[\"content\"]", description: "Preferred position of the tooltip on a clamped label (`side`, `align`, `sideOffset`, …); it still flips on collision.", default: "{ side: \"top\", align: \"center\" }" },
 		{ prop: "ui", type: "{ root?, sidebar?, navigation?, content?, skeleton? }", description: "Class overrides (tailwind-merged)." }
 	];
 </script>
