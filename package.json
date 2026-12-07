@@ -2,7 +2,7 @@
 	"name": "nuxt-smartness-ui",
 	"imageName": "smartness-ui-playground",
 	"type": "module",
-	"version": "1.20.5",
+	"version": "1.20.6",
 	"private": true,
 	"packageManager": "pnpm@12.23.0",
 	"description": "Nuxt Smartness UI",

@@ -1,6 +1,15 @@
 # Changelog
 
 
+## v1.20.6
+
+[compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.5...v1.20.6)
+
+### 🩹 Fixes
+
+- Use gh to release ([95489ba](https://github.com/smartpricing/smartness-nuxt-ui/commit/95489ba))
+- **sformlayout:** Update width, overflow and truncated tooltip ([649d338](https://github.com/smartpricing/smartness-nuxt-ui/commit/649d338))
+
 ## v1.20.5
 
 [compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.4...v1.20.5)
