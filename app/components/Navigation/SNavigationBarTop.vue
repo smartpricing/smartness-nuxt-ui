@@ -183,12 +183,6 @@
 					text: props.helpCenterText
 				}
 				: undefined,
-			size: "md",
-			class: "rounded-full",
-			ui: {
-				root: "bg-primary",
-				icon: "text-white"
-			},
 			...props.helpCenter ?? {}
 		};
 	});

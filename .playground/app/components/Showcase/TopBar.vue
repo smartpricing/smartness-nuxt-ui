@@ -94,7 +94,7 @@
 		{ prop: "cta", type: "ButtonProps", description: "CTA button props (color, variant, label, icon, size, etc.)", default: "{ color: \"lemon\", variant: \"solid\", label: \"Unlock full potential\", icon: \"ph:rocket-launch-bold\", size: \"md\" }" },
 		{ prop: "assistant", type: "boolean", description: "false hides the #assistant slot, where the product puts its assistant button", default: "true" },
 		{ prop: "makeAWish", type: "AvatarProps", description: "Make-a-wish avatar props", default: "{ icon: \"ph:magic-wand-bold\" }" },
-		{ prop: "helpCenter", type: "AvatarProps", description: "Help center avatar props", default: "{ icon: \"lucide:message-circle-question-mark\", size: \"md\" }" },
+		{ prop: "helpCenter", type: "AvatarProps", description: "Help center avatar props", default: "{ icon: \"lucide:message-circle-question-mark\" }" },
 		{ prop: "helpCenterText", type: "string", description: "Text shown as a chip badge on the help center avatar" },
 		{ prop: "user", type: "{ trigger?: AvatarProps, dropdown?: DropdownMenuProps }", description: "User avatar trigger and dropdown menu props", default: "{ trigger: { icon: \"ph:user-bold\", size: \"md\" }, dropdown: { items: [{ label: \"Profile\" }] } }" },
 		{ prop: "ui", type: "Partial<{ root, left }>", description: "Optional Tailwind classes for the bar root and the left cluster" }
