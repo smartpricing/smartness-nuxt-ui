@@ -1,6 +1,14 @@
 # Changelog
 
 
+## v1.20.8
+
+[compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.7...v1.20.8)
+
+### 🏡 Chore
+
+- **security:** Bump maplibre ([270baa8](https://github.com/smartpricing/smartness-nuxt-ui/commit/270baa8))
+
 ## v1.20.7
 
 [compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.6...v1.20.7)
