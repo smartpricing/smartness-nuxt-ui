@@ -237,7 +237,7 @@ importers:
         specifier: ^1.13.17
         version: 1.13.17
       maplibre-gl:
-        specifier: ^5.24.0
+        specifier: ^5.24.1
         version: 5.24.1
       maska:
         specifier: ^3.2.2
