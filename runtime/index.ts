@@ -24,7 +24,7 @@ export { validatePhone } from "../app/composables/usePhoneValidation";
 export type { PhoneValidationResult } from "../app/composables/usePhoneValidation";
 export { useTranslatableTextGroup } from "../app/composables/useTranslatableTextGroup";
 export type { TranslatableTextGroup, TranslatableTextGroupConfirmOptions, TranslatableTextGroupText } from "../app/composables/useTranslatableTextGroup";
-export { DISABLED_FIELD, DISABLED_FIELD_GHOST, DISABLED_INDICATOR, DISABLED_SEGMENTED_FIELD } from "../app/config/shared";
+export { DISABLED_CARD, DISABLED_FIELD, DISABLED_FIELD_GHOST, DISABLED_SEGMENTED_FIELD } from "../app/config/shared";
 export * from "../app/locale";
 export type { SmartnessMessages } from "../app/types/locale";
 export { countryFlagIcon } from "../app/utils/countryFlag";
