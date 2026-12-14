@@ -309,11 +309,11 @@
 		<section id="disabled" class="space-y-4">
 			<ProseH3>Disabled</ProseH3>
 			<p class="text-sm text-muted">
-				Nuxt UI only dims indicators to 75% opacity, which leaves the brand colour showing
-				through. The design system greys them out instead — <code>bg-primary-200</code>
-				(<code>#DDE2E5</code>) when checked, <code>bg-primary-100</code> (<code>#ECEEF0</code>)
-				when not — at full opacity, matching how buttons and selectors read when disabled.
-				Defined in <code>DISABLED_INDICATOR</code> in <code>app/config/shared.ts</code>.
+				Disabled selection controls keep Nuxt UI's native 75% opacity: the radio, checkbox,
+				switch or chip stays in its colour, so checked and unchecked still read apart. In the
+				<code>card</code> and <code>table</code> variants the row itself stays grey (border,
+				outline and background), leaving the colour on the indicator alone.
+				Defined in <code>DISABLED_CARD</code> in <code>app/config/shared.ts</code>.
 			</p>
 
 			<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -350,47 +350,22 @@
 						</div>
 					</div>
 
-					<div class="space-y-2">
-						<div class="text-[11px] text-dimmed">
-							switch
+					<div class="grid grid-cols-2 gap-4">
+						<div class="space-y-2">
+							<div class="text-[11px] text-dimmed">
+								checkbox
+							</div>
+							<UCheckbox :model-value="true" label="Checked" :disabled="column.disabled" />
+							<UCheckbox :model-value="false" label="Unchecked" :disabled="column.disabled" />
 						</div>
 						<div class="space-y-2">
+							<div class="text-[11px] text-dimmed">
+								switch
+							</div>
 							<USwitch v-model="demoSwitchOn[column.key]" label="Checked" :disabled="column.disabled" />
 							<USwitch v-model="demoSwitchOff[column.key]" label="Unchecked" :disabled="column.disabled" />
 						</div>
 					</div>
-				</div>
-			</div>
-		</section>
-
-		<section id="disabled" class="space-y-4">
-			<ProseH3>Disabled</ProseH3>
-			<p class="text-sm text-muted">
-				Disabled reads as <code>bg-accented</code> whether the control is on or off, so checkbox,
-				radio and switch all match when they sit next to each other in the same panel.
-			</p>
-			<div class="flex flex-wrap items-start gap-10">
-				<div class="space-y-2">
-					<div class="text-[11px] text-dimmed">
-						checkbox
-					</div>
-					<UCheckbox :model-value="true" disabled label="Checked" />
-					<UCheckbox :model-value="false" disabled label="Unchecked" />
-					<UCheckbox :model-value="true" label="Checked, enabled" />
-				</div>
-				<div class="space-y-2">
-					<div class="text-[11px] text-dimmed">
-						radio
-					</div>
-					<URadioGroup model-value="standard" :items="items" disabled />
-				</div>
-				<div class="space-y-2">
-					<div class="text-[11px] text-dimmed">
-						switch
-					</div>
-					<USwitch :model-value="true" disabled label="Checked" />
-					<USwitch :model-value="false" disabled label="Unchecked" />
-					<USwitch :model-value="true" label="Checked, enabled" />
 				</div>
 			</div>
 		</section>
