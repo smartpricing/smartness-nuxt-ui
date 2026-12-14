@@ -1,6 +1,14 @@
 # Changelog
 
 
+## v1.20.9
+
+[compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.8...v1.20.9)
+
+### 🚀 Enhancements
+
+- **indicators:** Make disabled variants colored ([eb04107](https://github.com/smartpricing/smartness-nuxt-ui/commit/eb04107))
+
 ## v1.20.8
 
 [compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.7...v1.20.8)
