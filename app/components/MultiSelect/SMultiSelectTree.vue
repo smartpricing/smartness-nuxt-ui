@@ -11,7 +11,7 @@
 		trailing-icon=""
 		expanded-icon=""
 		collapsed-icon=""
-		:virtualize="virtualize"
+		:virtualize="virtualizeOptions"
 		:ui="{ link: 'text-default', root: virtualize ? 's-multiselect-tree-flat' : undefined }"
 		:on-toggle="(e: TreeItemToggleEvent<MultiSelectItem>) => e.preventDefault()"
 		@update:model-value="handleTreeSelect"
@@ -121,8 +121,18 @@
 		emit("update:modelValue", [...new Set([...hiddenSelectedKeys, ...leafKeys])]);
 	}
 
-	// UTree's virtualized typeahead reads `item.value.value` as the label, which is our string key, and
-	// crashes on the first printable key. Printable keys (space toggles selection) go to the parent instead.
+	// UTree hands reka a `textContent` that reads `item.value.value`, our string key, so every label is undefined and
+	// reka's typeahead crashes on any key it handles (Escape included). Ours wins: UTree binds `virtualize` after it.
+	const virtualizeOptions = computed(() => {
+		if (!props.virtualize) return false;
+
+		return {
+			...(typeof props.virtualize === "boolean" ? {} : props.virtualize),
+			textContent: (item: MultiSelectItem) => item.label ?? ""
+		} as TreeProps["virtualize"];
+	});
+
+	// Printable keys (space toggles selection) continue the search in the parent instead of jumping to an item
 	function handleTypeahead(event: KeyboardEvent) {
 		if (!props.virtualize) return;
 		if (event.key.length !== 1 || event.key === " ") return;
