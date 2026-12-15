@@ -19,7 +19,7 @@
  *   .s-scrollbar       — apply to the element itself
  *   .s-scrollbar-thin  — slimmer (8px) variant with transparent track
  *   .s-scrollbars      — cascading helper that styles ALL nested scrollers
- *   .s-scrollbar-auto  — thin, no track, thumb shown only on hover or keyboard focus
+ *   .s-scrollbar-auto  — thin, no track, thumb shown only on hover or focus within
  */
 
 :root {
@@ -121,24 +121,31 @@
 
   /*
    * Auto-hiding variant, macOS-like on every platform: no track, and a thin
-   * thumb that shows only while the pointer is over the element or the element
-   * has keyboard focus. For panels side by side, where scrollbars always on
-   * make the page look busy.
+   * thumb that shows only while the pointer is over the element or the focus
+   * is in it. For panels side by side, where scrollbars always on make the
+   * page look busy.
    *
-   * Standard properties first: Chromium (121+) and Firefox repaint the thumb
-   * as soon as :hover changes, which the ::-webkit-scrollbar pseudo-elements
-   * do not do in Chromium. Setting them also makes Chromium ignore the
-   * pseudo-elements, so a global `*::-webkit-scrollbar { display: none }` does
-   * not hide it. Browsers without scrollbar-color (Safari) get the
-   * pseudo-elements instead.
+   * Standard properties wherever supported (Chromium 121+, Firefox, Safari
+   * 26.2+): Chromium repaints scrollbar-color as soon as :hover changes, which
+   * it does not do for the ::-webkit-scrollbar pseudo-elements. A scrollbar-color
+   * other than auto also makes the browser ignore the pseudo-elements, so a
+   * global `*::-webkit-scrollbar { display: none }` does not hide it. Older
+   * engines get the pseudo-elements instead.
+   *
+   * scrollbar-color is inherited: descendants are reset to auto first, so a
+   * nested scroller keeps its own scrollbar (and its own s-scrollbar class).
    */
+  .s-scrollbar-auto :where(*) {
+    scrollbar-color: auto;
+  }
+
   .s-scrollbar-auto {
     scrollbar-width: thin;
     scrollbar-color: transparent transparent;
   }
 
   .s-scrollbar-auto:hover,
-  .s-scrollbar-auto:focus-visible {
+  .s-scrollbar-auto:focus-within {
     scrollbar-color: var(--s-scrollbar-thumb) transparent;
   }
 
@@ -162,7 +169,7 @@
     }
 
     .s-scrollbar-auto:hover::-webkit-scrollbar-thumb,
-    .s-scrollbar-auto:focus-visible::-webkit-scrollbar-thumb {
+    .s-scrollbar-auto:focus-within::-webkit-scrollbar-thumb {
       background: var(--s-scrollbar-thumb);
     }
   }

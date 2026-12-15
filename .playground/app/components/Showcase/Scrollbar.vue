@@ -103,7 +103,7 @@
 		<section id="auto" class="space-y-4">
 			<ProseH3>Auto-hiding — <code>.s-scrollbar-auto</code></ProseH3>
 			<p class="text-muted">
-				No track and a thin thumb shown only while the pointer is over the panel or it has keyboard focus, on every platform (Windows included).
+				No track and a thin thumb shown only while the pointer is over the panel or the focus is in it, on every platform (Windows included).
 				The thin gutter stays at rest, so the content does not move. For panels side by side, as in the self-onboarding wizards.
 			</p>
 			<div class="grid gap-4 md:grid-cols-2">
@@ -112,6 +112,8 @@
 					:key="`auto-${panel}`"
 					class="s-scrollbar-auto h-64 overflow-y-auto rounded-lg border border-default bg-default p-4"
 					tabindex="0"
+					role="region"
+					:aria-label="`${panel} panel`"
 				>
 					<p
 						v-for="line in 30"
@@ -205,7 +207,7 @@
 &lt;!-- Thin variant --&gt;
 &lt;div class="s-scrollbar-thin overflow-y-scroll"&gt;…&lt;/div&gt;
 
-&lt;!-- Auto-hiding: thumb on hover or keyboard focus only --&gt;
+&lt;!-- Auto-hiding: thumb on hover or focus within only --&gt;
 &lt;div class="s-scrollbar-auto overflow-y-auto"&gt;…&lt;/div&gt;
 
 &lt;!-- Apply to every nested scroller --&gt;
@@ -228,7 +230,7 @@
 	const propsData: PropDefinition[] = [
 		{ prop: ".s-scrollbar", type: "class", description: "12px scrollbar with light elevated track and inset gray thumb (Figma design)" },
 		{ prop: ".s-scrollbar-thin", type: "class", description: "Slimmer 8px variant with transparent track" },
-		{ prop: ".s-scrollbar-auto", type: "class", description: "Thin thumb with no track, shown only on hover or keyboard focus" },
+		{ prop: ".s-scrollbar-auto", type: "class", description: "Thin thumb with no track, shown only on hover or focus within; nested scrollers keep their own" },
 		{ prop: ".s-scrollbars", type: "cascading class", description: "Applies the default style to every nested scrollable descendant" },
 		{ prop: "--s-scrollbar-size", type: "length", description: "Scrollbar gutter width/height (WebKit only)", default: "12px" },
 		{ prop: "--s-scrollbar-thumb-size", type: "length", description: "Visible thumb thickness; the leftover space becomes the inset", default: "8px" },
