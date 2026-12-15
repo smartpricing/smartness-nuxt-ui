@@ -1,6 +1,14 @@
 # Changelog
 
 
+## v1.20.11
+
+[compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.10...v1.20.11)
+
+### 🩹 Fixes
+
+- **smultiselect:** Handle keyboard keys on virtualized tree ([167baab](https://github.com/smartpricing/smartness-nuxt-ui/commit/167baab))
+
 ## v1.20.10
 
 [compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.9...v1.20.10)
