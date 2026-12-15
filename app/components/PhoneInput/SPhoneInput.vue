@@ -26,7 +26,7 @@
 		<UInput
 			ref="input"
 			v-bind="resolvedInputProps"
-			v-maska="mask"
+			v-maska="maskOptions"
 			:model-value="localPhone"
 			@update:model-value="typePhone($event)"
 		/>
@@ -35,6 +35,7 @@
 
 <script setup lang="ts">
 	import type { InputProps, SelectMenuProps } from "@nuxt/ui";
+	import { AsYouType } from "libphonenumber-js";
 	import { vMaska } from "maska/vue";
 	import { computed, ref, useTemplateRef, watch } from "vue";
 	import { countryFlagIcon } from "../../utils/countryFlag";
@@ -47,7 +48,8 @@
 		mask: string
 	}
 
-	const { locale = "en", selectMenuProps, inputProps, dialCode = true } = defineProps<{
+	// `mask` defaults to undefined on purpose: with `false` in its type, Vue would cast an absent prop to false
+	const { locale = "en", selectMenuProps, inputProps, dialCode = true, mask: maskProp = undefined } = defineProps<{
 		locale?: string
 		selectMenuProps?: SelectMenuProps<PhoneCodeItem[]>
 		inputProps?: InputProps
@@ -56,9 +58,15 @@
 		 * written local (`0461123456`); one of another country keeps its dial code.
 		 */
 		dialCode?: boolean
+		/**
+		 * Mask of the number field. Omitted: grouped as the number is written in its country (mobile, landline, any
+		 * length; never cut). A string or a list of masks: used for every country. `false`: digits only, no grouping.
+		 */
+		mask?: string | string[] | false
 	}>();
 
 	const NON_DIGIT_RE = /\D/g;
+	const DIGIT_RE = /\d/g;
 
 	const modelValue = defineModel<string>({ default: "" });
 	const countryCode = defineModel<string>("countryCode");
@@ -81,7 +89,30 @@
 	}));
 
 	const country = computed(() => phoneCodes.value?.find((c) => c.code === countryCode.value));
-	const mask = computed(() => country.value?.mask || "(###) ###-####");
+	// One slot per digit, at least one so a letter typed in an empty field is refused
+	const freeMask = (value: string) => "#".repeat(Math.max(1, value.replace(NON_DIGIT_RE, "").length));
+
+	// maska asks for the mask at every keystroke: the digits are grouped as libphonenumber writes the international
+	// number, dial code left out. "+1-876" (Jamaica) is written "+1 876". Unknown formats stay plain digits.
+	const autoMask = (value: string) => {
+		const digits = value.replace(NON_DIGIT_RE, "");
+		const dial = (country.value?.dialCode ?? "+1").replace("-", " ");
+		const formatted = new AsYouType().input(`${dial}${digits}`);
+		const local = formatted.startsWith(dial) ? formatted.slice(dial.length).trim() : digits;
+		return local.replace(DIGIT_RE, "#") || "#";
+	};
+
+	const mask = computed(() => {
+		if (maskProp === false) return freeMask;
+		return maskProp || autoMask;
+	});
+	const placeholderMask = computed(() => {
+		if (maskProp === false) return undefined;
+		if (maskProp) return [maskProp].flat()[0];
+		return country.value?.mask || "(###) ###-####";
+	});
+	// An options object: the directive reads a bare array as options, not as a list of masks
+	const maskOptions = computed(() => ({ mask: mask.value }));
 	const flagIcon = computed(() => countryFlagIcon(country.value?.code ?? "US"));
 
 	const resolvedSelectMenuProps = computed<Omit<SelectMenuProps<PhoneCodeItem[]>, "modelValue" | "items" | "defaultValue">>(() => {
@@ -107,7 +138,7 @@
 	const resolvedInputProps = computed<Omit<InputProps, "modelValue" | "defaultValue">>(() => {
 		const { ui, ...rest } = inputProps ?? {} as InputProps;
 		return {
-			placeholder: mask.value.replaceAll("#", "_"),
+			placeholder: placeholderMask.value?.replaceAll("#", "_"),
 			ui: { ...ui },
 			...rest
 		};
