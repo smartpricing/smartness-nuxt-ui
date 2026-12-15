@@ -19,6 +19,7 @@
  *   .s-scrollbar       — apply to the element itself
  *   .s-scrollbar-thin  — slimmer (8px) variant with transparent track
  *   .s-scrollbars      — cascading helper that styles ALL nested scrollers
+ *   .s-scrollbar-auto  — thin, no track, thumb shown only on hover or keyboard focus
  */
 
 :root {
@@ -115,6 +116,54 @@
     .s-scrollbar-thin {
       scrollbar-color: var(--s-scrollbar-thumb) transparent;
       scrollbar-width: thin;
+    }
+  }
+
+  /*
+   * Auto-hiding variant, macOS-like on every platform: no track, and a thin
+   * thumb that shows only while the pointer is over the element or the element
+   * has keyboard focus. For panels side by side, where scrollbars always on
+   * make the page look busy.
+   *
+   * Standard properties first: Chromium (121+) and Firefox repaint the thumb
+   * as soon as :hover changes, which the ::-webkit-scrollbar pseudo-elements
+   * do not do in Chromium. Setting them also makes Chromium ignore the
+   * pseudo-elements, so a global `*::-webkit-scrollbar { display: none }` does
+   * not hide it. Browsers without scrollbar-color (Safari) get the
+   * pseudo-elements instead.
+   */
+  .s-scrollbar-auto {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+
+  .s-scrollbar-auto:hover,
+  .s-scrollbar-auto:focus-visible {
+    scrollbar-color: var(--s-scrollbar-thumb) transparent;
+  }
+
+  @supports not (scrollbar-color: auto) {
+    .s-scrollbar-auto::-webkit-scrollbar {
+      display: block;
+      width: var(--s-scrollbar-thumb-size);
+      height: var(--s-scrollbar-thumb-size);
+    }
+
+    .s-scrollbar-auto::-webkit-scrollbar-track,
+    .s-scrollbar-auto::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+
+    .s-scrollbar-auto::-webkit-scrollbar-thumb {
+      background: transparent;
+      border-radius: var(--s-scrollbar-radius);
+      min-height: 24px;
+      min-width: 24px;
+    }
+
+    .s-scrollbar-auto:hover::-webkit-scrollbar-thumb,
+    .s-scrollbar-auto:focus-visible::-webkit-scrollbar-thumb {
+      background: var(--s-scrollbar-thumb);
     }
   }
 }
