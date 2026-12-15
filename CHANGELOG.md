@@ -1,6 +1,14 @@
 # Changelog
 
 
+## v1.20.10
+
+[compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.9...v1.20.10)
+
+### 🚀 Enhancements
+
+- **sphoneinput:** Handle mobile and landline masks for multiple countries ([7a4c432](https://github.com/smartpricing/smartness-nuxt-ui/commit/7a4c432))
+
 ## v1.20.9
 
 [compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.8...v1.20.9)
