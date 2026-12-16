@@ -72,5 +72,8 @@ export type {
 	StepperStepStatus
 } from "../components/Stepper/types";
 
+// UpsellCard types
+export type { SUpsellCardProps } from "../components/UpsellCard/types";
+
 // Phone validation and suite products are auto-imported from their own files and
 // re-exported for consumers by the root types.ts (`nuxt-ui-layer/types`).

@@ -5,5 +5,5 @@ export { validatePhone } from "./app/composables/usePhoneValidation";
 // these names a second time: suite.ts and usePhoneValidation.ts are already scanned.
 export * from "./app/types";
 
-export type { SuiteProduct } from "./app/types/suite";
+export type { SuiteProduct, SuiteProductKey } from "./app/types/suite";
 export { PRODUCTS } from "./app/types/suite";

@@ -14,6 +14,11 @@ export interface SmartnessMessages {
 		otherSmartProducts: string
 		administration: string
 	}
+	sUpsellCard: {
+		featuresTitle: string
+		activate: string
+		learnMore: string
+	}
 	sMultiSelect: {
 		search: string
 		selectAll: string
