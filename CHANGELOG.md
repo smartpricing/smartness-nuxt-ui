@@ -1,6 +1,14 @@
 # Changelog
 
 
+## v1.20.12
+
+[compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.11...v1.20.12)
+
+### 🚀 Enhancements
+
+- Add upsell cards ([9a49ae9](https://github.com/smartpricing/smartness-nuxt-ui/commit/9a49ae9))
+
 ## v1.20.11
 
 [compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.10...v1.20.11)
