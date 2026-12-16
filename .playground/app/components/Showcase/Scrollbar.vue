@@ -103,7 +103,7 @@
 		<section id="auto" class="space-y-4">
 			<ProseH3>Auto-hiding — <code>.s-scrollbar-auto</code></ProseH3>
 			<p class="text-muted">
-				No track and a thin thumb shown only while the pointer is over the panel or the focus is in it, on every platform (Windows included).
+				No track and a thin thumb shown only while the pointer is over the panel or the focus is in it, on Windows, Linux and macOS set to show scroll bars always. With macOS overlay scrollbars (the default) the system shows them while scrolling.
 				The thin gutter stays at rest, so the content does not move. For panels side by side, as in the self-onboarding wizards.
 			</p>
 			<div class="grid gap-4 md:grid-cols-2">

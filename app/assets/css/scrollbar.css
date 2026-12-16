@@ -120,10 +120,12 @@
   }
 
   /*
-   * Auto-hiding variant, macOS-like on every platform: no track, and a thin
-   * thumb that shows only while the pointer is over the element or the focus
-   * is in it. For panels side by side, where scrollbars always on make the
-   * page look busy.
+   * Auto-hiding variant: no track, and a thin thumb that shows only while the
+   * pointer is over the element or the focus is in it. Brings Windows, Linux
+   * and macOS set to "Always" in line with macOS overlay scrollbars; with
+   * overlay scrollbars (the macOS default) the system decides when they show,
+   * which is while scrolling. For panels side by side, where scrollbars
+   * always on make the page look busy.
    *
    * Standard properties wherever supported (Chromium 121+, Firefox, Safari
    * 26.2+): Chromium repaints scrollbar-color as soon as :hover changes, which
