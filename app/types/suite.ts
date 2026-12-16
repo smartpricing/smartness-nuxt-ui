@@ -14,6 +14,10 @@ export const PRODUCTS = [
 	{
 		value: "connect",
 		label: "SmartConnect"
+	},
+	{
+		value: "pay",
+		label: "SmartPay"
 	}
 ] as const;
 
@@ -22,4 +26,6 @@ export const ADMIN_ITEM = {
 	icon: "ph:gear-bold"
 } as const;
 
-export type SuiteProduct = (typeof PRODUCTS)[number]["value"] | typeof ADMIN_ITEM["value"];
+export type SuiteProductKey = (typeof PRODUCTS)[number]["value"];
+
+export type SuiteProduct = SuiteProductKey | typeof ADMIN_ITEM["value"];

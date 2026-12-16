@@ -15,6 +15,11 @@ export default extendSmartnessLocale(es, {
 		otherSmartProducts: "Otros productos Smartness",
 		administration: "Administración"
 	},
+	sUpsellCard: {
+		featuresTitle: "Con {product} puede:",
+		activate: "Activar {product}",
+		learnMore: "Más información"
+	},
 	sMultiSelect: {
 		search: "Buscar...",
 		selectAll: "Seleccionar todo",

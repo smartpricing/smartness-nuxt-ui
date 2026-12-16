@@ -325,6 +325,12 @@
 			slug: "typography",
 			icon: "ph:text-aa",
 			description: "Typography utilities and text styles"
+		},
+		{
+			name: "UpsellCard",
+			slug: "upsell-card",
+			icon: "ph:rocket-launch",
+			description: "Dark upsell card for the other Smartness products, with product logo, features, CTA and dismiss"
 		}
 	];
 

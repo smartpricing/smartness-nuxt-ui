@@ -84,7 +84,8 @@
 		"top-bar": defineAsyncComponent(() => import("../components/Showcase/TopBar.vue")),
 		"translatable-text": defineAsyncComponent(() => import("../components/Showcase/TranslatableText.vue")),
 		"truncated-text": defineAsyncComponent(() => import("../components/Showcase/TruncatedText.vue")),
-		typography: defineAsyncComponent(() => import("../components/Showcase/Typography.vue"))
+		typography: defineAsyncComponent(() => import("../components/Showcase/Typography.vue")),
+		"upsell-card": defineAsyncComponent(() => import("../components/Showcase/UpsellCard.vue"))
 	};
 
 	// Get the component for the current slug

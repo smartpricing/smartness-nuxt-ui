@@ -343,6 +343,11 @@
 				label: "Typography",
 				icon: "ph:text-aa",
 				to: "/typography"
+			},
+			{
+				label: "UpsellCard",
+				icon: "ph:rocket-launch",
+				to: "/upsell-card"
 			}
 		],
 		[

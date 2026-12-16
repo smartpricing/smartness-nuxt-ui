@@ -13,26 +13,12 @@
 		</template>
 
 		<template #default>
-			<span v-if="selectedProductItem?.parts" class="text-sm font-bold">
-				<span
-					v-for="(part, i) in selectedProductItem.parts"
-					:key="i"
-					:class="part.class"
-				>{{ part.text }}</span>
-			</span>
+			<SProductLogo v-if="selectedProductItem?.product" :product="selectedProductItem.product" class="text-sm" />
 			<span v-else>{{ selectedProductItem?.label }}</span>
 		</template>
 
 		<template #item-label="{ item }">
-			<span v-if="item && 'parts' in item && item.parts" class="text-sm font-bold">
-				<span
-					v-for="(part, i) in item.parts"
-					:key="i"
-					:class="part.class"
-				>
-					{{ part.text }}
-				</span>
-			</span>
+			<SProductLogo v-if="item && 'product' in item && item.product" :product="item.product" class="text-sm" />
 			<span v-else-if="item && 'label' in item">{{ item.label }}</span>
 		</template>
 	</USelect>
@@ -54,13 +40,7 @@
 		/>
 
 		<template #item-label="{ item }">
-			<span v-if="item && 'parts' in item && item.parts" class="text-sm font-bold">
-				<span
-					v-for="(part, i) in item.parts"
-					:key="i"
-					:class="part.class"
-				>{{ part.text }}</span>
-			</span>
+			<SProductLogo v-if="item && 'product' in item && item.product" :product="item.product" class="text-sm" />
 			<span v-else-if="item && 'label' in item">{{ item.label }}</span>
 		</template>
 	</UDropdownMenu>
@@ -68,25 +48,19 @@
 
 <script setup lang="ts">
 	import type { DropdownMenuItem, SelectItem } from "@nuxt/ui";
-	import type { SuiteProduct } from "../../types/suite";
+	import type { SuiteProduct, SuiteProductKey } from "../../types/suite";
 	import { useLocale } from "@nuxt/ui/composables";
 	import { computed } from "vue";
 	import { ADMIN_ITEM, PRODUCTS } from "../../types/suite";
 
-	interface ProductPart {
-		text: string
-		class: string
-	}
-
 	type ProductSelectItem = SelectItem & {
 		value?: SuiteProduct
-		parts?: ProductPart[]
+		product?: SuiteProductKey
 		icon?: string
 	};
 
 	type ProductDropdownItem = DropdownMenuItem & {
-		value?: SuiteProduct
-		parts?: ProductPart[]
+		product?: SuiteProductKey
 		icon?: string
 	};
 
@@ -107,22 +81,6 @@
 			: "ph:squares-four-bold";
 	});
 
-	function partsForLabel(label: string): ProductPart[] | undefined {
-		const prefix = "Smart";
-		if (!label.startsWith(prefix)) {
-			return undefined;
-		}
-		const rest = label.slice(prefix.length).toLowerCase();
-		return [
-			{ text: prefix, class: "text-primary-950" },
-			{ text: rest, class: "text-secondary-700" }
-		];
-	}
-
-	function enrichProduct(p: (typeof PRODUCTS)[number]): ProductPart[] | undefined {
-		return partsForLabel(p.label);
-	}
-
 	const adminLabel = computed(() => t("sNavigationProducts.administration"));
 
 	const selectItems = computed<ProductSelectItem[]>(() => {
@@ -134,7 +92,7 @@
 				label: product.label,
 				value: product.value,
 				type: "item",
-				parts: enrichProduct(product)
+				product: product.value
 			};
 			if (props.products.includes(product.value)) {
 				purchased.push(row);
@@ -177,7 +135,7 @@
 		for (const product of PRODUCTS) {
 			const row: ProductDropdownItem = {
 				label: product.label,
-				parts: enrichProduct(product),
+				product: product.value,
 				onSelect: () => {
 					selectedProduct.value = product.value;
 				}
@@ -232,7 +190,7 @@
 		return {
 			label: row.label,
 			value: row.value,
-			parts: enrichProduct(row)
+			product: row.value
 		};
 	});
 </script>
