@@ -19,6 +19,7 @@
  *   .s-scrollbar       — apply to the element itself
  *   .s-scrollbar-thin  — slimmer (8px) variant with transparent track
  *   .s-scrollbars      — cascading helper that styles ALL nested scrollers
+ *   .s-scrollbar-auto  — thin, no track, thumb shown only on hover or focus within
  */
 
 :root {
@@ -115,6 +116,63 @@
     .s-scrollbar-thin {
       scrollbar-color: var(--s-scrollbar-thumb) transparent;
       scrollbar-width: thin;
+    }
+  }
+
+  /*
+   * Auto-hiding variant: no track, and a thin thumb that shows only while the
+   * pointer is over the element or the focus is in it. Brings Windows, Linux
+   * and macOS set to "Always" in line with macOS overlay scrollbars; with
+   * overlay scrollbars (the macOS default) the system decides when they show,
+   * which is while scrolling. For panels side by side, where scrollbars
+   * always on make the page look busy.
+   *
+   * Standard properties wherever supported (Chromium 121+, Firefox, Safari
+   * 26.2+): Chromium repaints scrollbar-color as soon as :hover changes, which
+   * it does not do for the ::-webkit-scrollbar pseudo-elements. A scrollbar-color
+   * other than auto also makes the browser ignore the pseudo-elements, so a
+   * global `*::-webkit-scrollbar { display: none }` does not hide it. Older
+   * engines get the pseudo-elements instead.
+   *
+   * scrollbar-color is inherited: descendants are reset to auto first, so a
+   * nested scroller keeps its own scrollbar (and its own s-scrollbar class).
+   */
+  .s-scrollbar-auto :where(*) {
+    scrollbar-color: auto;
+  }
+
+  .s-scrollbar-auto {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+
+  .s-scrollbar-auto:hover,
+  .s-scrollbar-auto:focus-within {
+    scrollbar-color: var(--s-scrollbar-thumb) transparent;
+  }
+
+  @supports not (scrollbar-color: auto) {
+    .s-scrollbar-auto::-webkit-scrollbar {
+      display: block;
+      width: var(--s-scrollbar-thumb-size);
+      height: var(--s-scrollbar-thumb-size);
+    }
+
+    .s-scrollbar-auto::-webkit-scrollbar-track,
+    .s-scrollbar-auto::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+
+    .s-scrollbar-auto::-webkit-scrollbar-thumb {
+      background: transparent;
+      border-radius: var(--s-scrollbar-radius);
+      min-height: 24px;
+      min-width: 24px;
+    }
+
+    .s-scrollbar-auto:hover::-webkit-scrollbar-thumb,
+    .s-scrollbar-auto:focus-within::-webkit-scrollbar-thumb {
+      background: var(--s-scrollbar-thumb);
     }
   }
 }

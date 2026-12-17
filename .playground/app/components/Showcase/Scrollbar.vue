@@ -100,6 +100,32 @@
 			</div>
 		</section>
 
+		<section id="auto" class="space-y-4">
+			<ProseH3>Auto-hiding — <code>.s-scrollbar-auto</code></ProseH3>
+			<p class="text-muted">
+				No track and a thin thumb shown only while the pointer is over the panel or the focus is in it, on Windows, Linux and macOS set to show scroll bars always. With macOS overlay scrollbars (the default) the system shows them while scrolling.
+				The thin gutter stays at rest, so the content does not move. For panels side by side, as in the self-onboarding wizards.
+			</p>
+			<div class="grid gap-4 md:grid-cols-2">
+				<div
+					v-for="panel in ['Left', 'Right']"
+					:key="`auto-${panel}`"
+					class="s-scrollbar-auto h-64 overflow-y-auto rounded-lg border border-default bg-default p-4"
+					tabindex="0"
+					role="region"
+					:aria-label="`${panel} panel`"
+				>
+					<p
+						v-for="line in 30"
+						:key="`auto-${panel}-${line}`"
+						class="py-1 text-sm"
+					>
+						{{ panel }} panel — line {{ line }}
+					</p>
+				</div>
+			</div>
+		</section>
+
 		<section id="all-children" class="space-y-4">
 			<ProseH3>Cascading — <code>.s-scrollbars</code></ProseH3>
 			<p class="text-muted">
@@ -181,6 +207,9 @@
 &lt;!-- Thin variant --&gt;
 &lt;div class="s-scrollbar-thin overflow-y-scroll"&gt;…&lt;/div&gt;
 
+&lt;!-- Auto-hiding: thumb on hover or focus within only --&gt;
+&lt;div class="s-scrollbar-auto overflow-y-auto"&gt;…&lt;/div&gt;
+
 &lt;!-- Apply to every nested scroller --&gt;
 &lt;main class="s-scrollbars"&gt;
   &lt;aside class="overflow-y-scroll"&gt;…&lt;/aside&gt;
@@ -201,6 +230,7 @@
 	const propsData: PropDefinition[] = [
 		{ prop: ".s-scrollbar", type: "class", description: "12px scrollbar with light elevated track and inset gray thumb (Figma design)" },
 		{ prop: ".s-scrollbar-thin", type: "class", description: "Slimmer 8px variant with transparent track" },
+		{ prop: ".s-scrollbar-auto", type: "class", description: "Thin thumb with no track, shown only on hover or focus within; nested scrollers keep their own" },
 		{ prop: ".s-scrollbars", type: "cascading class", description: "Applies the default style to every nested scrollable descendant" },
 		{ prop: "--s-scrollbar-size", type: "length", description: "Scrollbar gutter width/height (WebKit only)", default: "12px" },
 		{ prop: "--s-scrollbar-thumb-size", type: "length", description: "Visible thumb thickness; the leftover space becomes the inset", default: "8px" },
