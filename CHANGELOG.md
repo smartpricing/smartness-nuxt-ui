@@ -1,6 +1,22 @@
 # Changelog
 
 
+## v1.20.13
+
+[compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.12...v1.20.13)
+
+### 🚀 Enhancements
+
+- **scrollbar:** S-scrollbar-auto, a thin thumb shown only on hover or keyboard focus (SSO-191) ([4dc7d91](https://github.com/smartpricing/smartness-nuxt-ui/commit/4dc7d91))
+
+### 🩹 Fixes
+
+- **scrollbar:** S-scrollbar-auto leaves nested scrollers alone and shows on focus within (SSO-191) ([bf97863](https://github.com/smartpricing/smartness-nuxt-ui/commit/bf97863))
+
+### 📖 Documentation
+
+- **scrollbar:** S-scrollbar-auto on macOS overlay scrollbars is up to the system (SSO-191) ([46fab95](https://github.com/smartpricing/smartness-nuxt-ui/commit/46fab95))
+
 ## v1.20.12
 
 [compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.11...v1.20.12)
