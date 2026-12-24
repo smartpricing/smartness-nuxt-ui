@@ -1,6 +1,14 @@
 # Changelog
 
 
+## v1.20.14
+
+[compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.13...v1.20.14)
+
+### 🔥 Performance
+
+- **skeleton:** Run the shimmer on the compositor ([6fd1e81](https://github.com/smartpricing/smartness-nuxt-ui/commit/6fd1e81))
+
 ## v1.20.13
 
 [compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.12...v1.20.13)
