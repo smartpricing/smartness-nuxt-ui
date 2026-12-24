@@ -1,41 +1,47 @@
 @import "tailwindcss";
 @import "./variables.css";
 
-@property --smartness-skeleton-line {
-	syntax: "<percentage>";
-	inherits: false;
-	initial-value: -20%;
-}
-
+/* The opposite Y offsets cancel out vertically: through the skew they push the band out by its slant, whatever the height */
 @keyframes smartness-skeleton-shimmer {
-	0% {
-		--smartness-skeleton-line: -20%;
+	from {
+		transform: translate(-150%, -50%) skewX(-15deg) translateY(50%);
 	}
-	100% {
-		--smartness-skeleton-line: 120%;
+	to {
+		transform: translate(150%, 50%) skewX(-15deg) translateY(-50%);
 	}
 }
 
 @layer utilities {
 	.smartness-skeleton {
-		--smartness-skeleton-bg: var(--color-petrol-blue-100);
 		--smartness-skeleton-tint: color-mix(in oklab, var(--color-petrol-blue-50) 65%, white);
 		--smartness-skeleton-soft: color-mix(in oklab, white 75%, var(--color-sky-50));
 		--smartness-skeleton-peak: color-mix(in oklab, white 92%, var(--color-sky-200));
 
-		overflow: hidden;
-		background-image:
-			linear-gradient(
-				105deg,
-				var(--smartness-skeleton-bg) 0%,
-				var(--smartness-skeleton-bg) calc(var(--smartness-skeleton-line) - 25%),
-				var(--smartness-skeleton-tint) calc(var(--smartness-skeleton-line) - 15%),
-				var(--smartness-skeleton-soft) calc(var(--smartness-skeleton-line) - 6%),
-				var(--smartness-skeleton-peak) var(--smartness-skeleton-line),
-				var(--smartness-skeleton-soft) calc(var(--smartness-skeleton-line) + 6%),
-				var(--smartness-skeleton-tint) calc(var(--smartness-skeleton-line) + 15%),
-				var(--smartness-skeleton-bg) calc(var(--smartness-skeleton-line) + 25%),
-				var(--smartness-skeleton-bg) 100%
-			);
+		/* Only transform is animated: the shimmer runs on the compositor and keeps moving while the main thread is busy */
+		&::after {
+			content: "";
+			position: absolute;
+			inset-block: 0;
+			inset-inline: 25%;
+			background-image:
+				linear-gradient(
+					to right,
+					transparent,
+					var(--smartness-skeleton-tint) 20%,
+					var(--smartness-skeleton-soft) 38%,
+					var(--smartness-skeleton-peak) 50%,
+					var(--smartness-skeleton-soft) 62%,
+					var(--smartness-skeleton-tint) 80%,
+					transparent
+				);
+			transform: translate(-150%, -50%) skewX(-15deg) translateY(50%);
+			animation: smartness-skeleton-shimmer 1.6s ease-in-out infinite;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			&::after {
+				animation: none;
+			}
+		}
 	}
 }
