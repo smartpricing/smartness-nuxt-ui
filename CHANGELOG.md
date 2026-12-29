@@ -1,9 +1,9 @@
 # Changelog
 
 
-## v1.21.0
+## v1.20.15
 
-[compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.14...v1.21.0)
+[compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.14...v1.20.15)
 
 ### 🚀 Enhancements
 
