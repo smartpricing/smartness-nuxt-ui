@@ -34,9 +34,10 @@
 				v-if="props.calendar"
 				v-model:open="open"
 				:reference="anchor"
-				:content="props.content ?? { align: 'end' }"
+				:content="content"
 			>
 				<UButton
+					ref="trigger"
 					color="neutral"
 					variant="link"
 					size="sm"
@@ -145,7 +146,8 @@
 	const inputDate = useTemplateRef<{ inputsRef: ComponentPublicInstance[] }>("inputDate");
 	// The input renders a fragment, so its own `$el` is not an element: anchor the popover to the segments' field instead.
 	const anchor = computed<HTMLElement | undefined>(() => inputDate.value?.inputsRef[0]?.$el?.parentElement ?? undefined);
-	const open = useCloseOnScroll(props, anchor);
+	const trigger = useTemplateRef<ComponentPublicInstance>("trigger");
+	const { open, content } = useCloseOnScroll(props, anchor, trigger);
 
 	const isLocked = computed(() => props.disabled || props.readonly);
 	const hasValue = computed(() => Boolean(startModel.value || endModel.value));
