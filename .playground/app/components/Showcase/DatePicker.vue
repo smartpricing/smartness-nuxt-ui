@@ -990,6 +990,63 @@
 		</section>
 
 		<!-- ============================== -->
+		<!-- Close On Scroll                -->
+		<!-- ============================== -->
+		<section id="close-on-scroll" class="space-y-4">
+			<ProseH3>Close on Scroll</ProseH3>
+			<p class="text-sm text-muted">
+				By default the open calendar follows the field. <code>close-on-scroll</code> closes it when a scroll moves the field; <code>"vertical"</code> or <code>"horizontal"</code> restrict it to one axis.
+			</p>
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+				<div class="space-y-2">
+					<div class="text-xs font-medium text-muted">
+						Any axis
+					</div>
+					<div class="h-40 overflow-auto rounded border border-default p-4">
+						<div class="h-96 w-[200%]">
+							<SDatePicker v-model:date="closeOnScrollDate" close-on-scroll class="w-60" />
+						</div>
+					</div>
+				</div>
+				<div class="space-y-2">
+					<div class="text-xs font-medium text-muted">
+						Vertical only
+					</div>
+					<div class="h-40 overflow-auto rounded border border-default p-4">
+						<div class="h-96 w-[200%]">
+							<SDatePicker v-model:date="closeOnScrollDate" close-on-scroll="vertical" class="w-60" />
+						</div>
+					</div>
+				</div>
+				<div class="space-y-2">
+					<div class="text-xs font-medium text-muted">
+						Horizontal only
+					</div>
+					<div class="h-40 overflow-auto rounded border border-default p-4">
+						<div class="h-96 w-[200%]">
+							<SDatePicker v-model:date="closeOnScrollDate" close-on-scroll="horizontal" class="w-60" />
+						</div>
+					</div>
+				</div>
+				<div class="space-y-2">
+					<div class="text-xs font-medium text-muted">
+						Range, any axis
+					</div>
+					<div class="h-40 overflow-auto rounded border border-default p-4">
+						<div class="h-96 w-[200%]">
+							<SRangeDatePicker
+								v-model:start="closeOnScrollRange.start"
+								v-model:end="closeOnScrollRange.end"
+								close-on-scroll
+								class="w-72"
+							/>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============================== -->
 		<!-- Loading                        -->
 		<!-- ============================== -->
 		<section id="loading" class="space-y-4">
@@ -1422,6 +1479,8 @@
 
 	// ---- State: Teleport, loading, scroll ----
 	const teleportValue = ref<string>();
+	const closeOnScrollDate = ref<string>();
+	const closeOnScrollRange = reactive<IsoRange>({});
 	const loadingValue = ref<string>();
 	const isCalendarLoading = ref(true);
 	const scrollMonthValue = shallowRef<DateValue>();
@@ -1466,6 +1525,7 @@
 		{ prop: "clearable", type: "boolean", description: "Clear button while there is a value", default: "true" },
 		{ prop: "calendar", type: "boolean", description: "Calendar popover button", default: "true" },
 		{ prop: "closeOnSelect", type: "boolean", description: "Close the popover on a complete pick", default: "true" },
+		{ prop: "closeOnScroll", type: "boolean | \"vertical\" | \"horizontal\"", description: "Close the popover when a scroll moves the field, on any axis or only on the given one", default: "false" },
 		{ prop: "icon", type: "string", description: "Calendar button icon", default: "ph:calendar-blank" },
 		{ prop: "size / color / variant / highlight", type: "UInputDate props", description: "Forwarded to the segments input" },
 		{ prop: "weekStartsOn", type: "0-6", description: "First weekday", default: "1" },

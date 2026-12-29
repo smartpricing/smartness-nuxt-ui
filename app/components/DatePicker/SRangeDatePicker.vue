@@ -32,6 +32,7 @@
 			/>
 			<UPopover
 				v-if="props.calendar"
+				v-model:open="open"
 				:reference="anchor"
 				:content="props.content ?? { align: 'end' }"
 			>
@@ -107,6 +108,7 @@
 	import { differenceInDays, getTodayCalendarDate, resolveDateRangePreset, safeParseDate } from "../../utils/date";
 	import { mergeSlot } from "../../utils/mergeSlot";
 	import { useCalendarBindings } from "./useCalendarBindings";
+	import { useCloseOnScroll } from "./useCloseOnScroll";
 
 	type DateRange = { start: DateValue | undefined, end: DateValue | undefined } | null | undefined;
 
@@ -114,6 +116,7 @@
 		clearable: true,
 		calendar: true,
 		closeOnSelect: true,
+		closeOnScroll: false,
 		icon: "ph:calendar-blank",
 		weekStartsOn: 1,
 		numberOfMonths: 2,
@@ -142,6 +145,7 @@
 	const inputDate = useTemplateRef<{ inputsRef: ComponentPublicInstance[] }>("inputDate");
 	// The input renders a fragment, so its own `$el` is not an element: anchor the popover to the segments' field instead.
 	const anchor = computed<HTMLElement | undefined>(() => inputDate.value?.inputsRef[0]?.$el?.parentElement ?? undefined);
+	const open = useCloseOnScroll(props, anchor);
 
 	const isLocked = computed(() => props.disabled || props.readonly);
 	const hasValue = computed(() => Boolean(startModel.value || endModel.value));
