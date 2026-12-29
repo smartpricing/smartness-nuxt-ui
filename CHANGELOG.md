@@ -1,6 +1,18 @@
 # Changelog
 
 
+## v1.21.0
+
+[compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.14...v1.21.0)
+
+### 🚀 Enhancements
+
+- **date-picker:** Add closeOnScroll to the date pickers ([0e5899e](https://github.com/smartpricing/smartness-nuxt-ui/commit/0e5899e))
+
+### 🩹 Fixes
+
+- **date-picker:** Keep the scroll position when closing on scroll ([52b8053](https://github.com/smartpricing/smartness-nuxt-ui/commit/52b8053))
+
 ## v1.20.14
 
 [compare changes](https://github.com/smartpricing/smartness-nuxt-ui/compare/v1.20.13...v1.20.14)
