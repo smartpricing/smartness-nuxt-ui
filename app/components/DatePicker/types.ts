@@ -31,6 +31,8 @@ export interface SDateInputBaseProps {
 	calendar?: boolean
 	/** Close the popover once a full value is picked in the calendar. */
 	closeOnSelect?: boolean
+	/** Close the popover when a scroll moves the field: on any axis (`true`) or only on the given one. */
+	closeOnScroll?: boolean | "vertical" | "horizontal"
 	/** Icon of the calendar button. */
 	icon?: string
 	/** Commit typed dates on focus out instead of on every keystroke. */
